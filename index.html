@@ -1,0 +1,3651 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selamat datang · Rukun Warga</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f9f7f0;
+            --bg-soft: #f1eee4;
+            --surface: #ffffff;
+            --navy: #13426f;
+            --navy-dark: #0c2d4d;
+            --blue: #2e96ff;
+            --blue-hover: #1a82eb;
+            --sky: #bde1f9;
+            --sky-soft: #e3f2fd;
+            --ink: #102a43;
+            --muted: #526b84;
+            --border: rgba(19, 66, 111, 0.14);
+            --border-strong: rgba(19, 66, 111, 0.26);
+            --danger: #b42318;
+            --danger-bg: #fef3f2;
+            --success-bg: #e8f5ff;
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 2px 8px rgba(19, 66, 111, 0.05);
+            --shadow: 0 10px 30px rgba(19, 66, 111, 0.08);
+            --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: var(--navy);
+            text-decoration-thickness: 1.5px;
+            text-underline-offset: 3px;
+            transition: color 0.15s ease;
+        }
+
+        a:hover {
+            color: var(--blue);
+        }
+
+        img, svg {
+            max-width: 100%;
+            display: block;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--navy);
+            line-height: 1.2;
+            margin: 0 0 0.6rem;
+            letter-spacing: -0.02em;
+        }
+
+        h1 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); font-weight: 700; }
+        h2 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 700; }
+        h3 { font-size: 1.08rem; font-weight: 600; }
+        p { margin: 0 0 0.85rem; }
+        p:last-child { margin-bottom: 0; }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0.75rem;
+            z-index: 999;
+            background: var(--navy);
+            color: #fff;
+            padding: 0.6rem 1rem;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .skip-link:focus {
+            left: 0.75rem;
+        }
+
+        .shell {
+            width: min(1140px, calc(100% - 2rem));
+            margin-inline: auto;
+        }
+
+        /* Header & Navigation */
+        .top {
+            background: rgba(249, 247, 240, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .top-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand:hover {
+            color: var(--navy);
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--navy);
+            position: relative;
+            flex-shrink: 0;
+            box-shadow: inset 0 -4px 0 var(--blue);
+        }
+
+        .brand-mark::before {
+            content: "";
+            position: absolute;
+            inset: 9px 9px 11px;
+            border: 2.5px solid var(--sky);
+            border-radius: 4px 4px 2px 2px;
+            clip-path: polygon(50% 0%, 100% 42%, 100% 100%, 0% 100%, 0% 42%);
+            background: rgba(189, 225, 249, 0.2);
+        }
+
+        .brand span small {
+            display: block;
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 0;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-label {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            line-height: 1.25;
+        }
+
+        .user-label a {
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .user-label span {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .role-switcher-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--sky-soft);
+            border: 1px solid var(--border);
+            padding: 0.3rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            color: var(--navy);
+        }
+
+        .role-switcher-pill select {
+            border: none;
+            background: transparent;
+            color: var(--navy);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.78rem;
+            padding: 0.1rem 0.2rem;
+            cursor: pointer;
+            width: auto;
+        }
+
+        .role-switcher-pill select:focus {
+            outline: none;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem 1.5rem;
+            padding: 0.65rem 0 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+            margin-right: 0.35rem;
+        }
+
+        .nav a {
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--ink);
+            padding: 0.38rem 0.72rem;
+            border-radius: 999px;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .nav a:hover {
+            background: rgba(19, 66, 111, 0.07);
+            color: var(--navy);
+        }
+
+        .nav a[aria-current="page"] {
+            background: var(--navy);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .nav form {
+            margin: 0;
+        }
+
+        .nav form button {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid rgba(180, 35, 24, 0.28);
+            padding: 0.38rem 0.85rem;
+            font-size: 0.86rem;
+            border-radius: 999px;
+        }
+
+        .nav form button:hover {
+            background: var(--danger-bg);
+        }
+
+        /* Buttons & Forms */
+        button, .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.2;
+            padding: 0.68rem 1.2rem;
+            border-radius: 999px;
+            border: 1.5px solid transparent;
+            background: var(--navy);
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+        }
+
+        button:hover, .button:hover {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        button:active, .button:active {
+            transform: translateY(1px);
+        }
+
+        .button-secondary {
+            background: #fff;
+            color: var(--navy);
+            border-color: var(--border-strong);
+        }
+
+        .button-secondary:hover {
+            background: var(--sky-soft);
+            color: var(--navy);
+        }
+
+        .field {
+            margin-bottom: 1rem;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 0.35rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="month"],
+        input[type="search"],
+        input[type="file"],
+         input:not([type]),
+        select,
+        textarea {
+            width: 100%;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--ink);
+            background: #fff;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 0.62rem 0.82rem;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input[readonly] {
+            background: var(--bg-soft);
+            color: var(--muted);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(46, 150, 255, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Main Shell & Common Components */
+        .main-shell {
+            flex: 1;
+            padding: 2rem 0 3.5rem;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--blue);
+            margin-bottom: 0.45rem;
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .page-head {
+            margin-bottom: 1.75rem;
+        }
+
+        .page-head h1 {
+            margin-bottom: 0.35rem;
+        }
+
+        .alert {
+            padding: 0.85rem 1.1rem;
+            border-radius: var(--radius-sm);
+            background: var(--success-bg);
+            border: 1px solid rgba(46, 150, 255, 0.35);
+            color: var(--navy);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-weight: 500;
+        }
+
+        .alert-error {
+            background: var(--danger-bg);
+            border-color: rgba(180, 35, 24, 0.3);
+            color: var(--danger);
+            display: block;
+        }
+
+        .alert-close {
+            background: transparent;
+            color: inherit;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.85rem;
+            border-radius: 6px;
+        }
+
+        .alert-close:hover {
+            background: rgba(19, 66, 111, 0.1);
+            color: inherit;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+        }
+
+        .grid.form-layout {
+            grid-template-columns: minmax(290px, 380px) 1fr;
+            align-items: start;
+            gap: 1.35rem;
+        }
+
+        .form-panel {
+            max-width: 560px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .surface {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .metric {
+            font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: -0.02em;
+            margin: 0.35rem 0;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1rem;
+        }
+
+        .list li {
+            padding: 0.65rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+
+        .list li:last-child {
+            border-bottom: none;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 0.5rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            min-width: 480px;
+        }
+
+        .table th, .table td {
+            text-align: left;
+            padding: 0.72rem 0.75rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .table th {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            font-weight: 700;
+            background: rgba(249, 247, 240, 0.65);
+        }
+
+        .table tbody tr:hover {
+            background: rgba(189, 225, 249, 0.14);
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        /* Dashboard Bars */
+        .bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 1.5rem;
+            height: 190px;
+            padding: 1.25rem 1.25rem 0.5rem;
+            margin: 1rem 0;
+            background: var(--bg);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .bar-group {
+            flex: 1;
+            max-width: 140px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bar {
+            width: 100%;
+            min-height: 6px;
+            background: linear-gradient(180deg, var(--blue) 0%, var(--navy) 100%);
+            border-radius: 8px 8px 3px 3px;
+            transition: height 0.35s ease;
+        }
+
+        .bar-group:nth-child(2) .bar {
+            background: var(--sky);
+            border: 1.5px solid var(--navy);
+        }
+
+        .bar-group:nth-child(3) .bar {
+            background: #e06d53;
+        }
+
+        .bar-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--navy);
+            text-align: center;
+        }
+
+        /* Avatar */
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--sky);
+            color: var(--navy);
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px var(--border-strong);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Landing & Login (landing.css) */
+        .landing {
+            display: flex;
+            flex-direction: column;
+            gap: 4.5rem;
+        }
+
+        .landing-hero {
+            text-align: center;
+            padding-top: 1rem;
+        }
+
+        .landing-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: var(--sky);
+            color: var(--navy);
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 1.1rem;
+        }
+
+        .landing-badge svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .landing-hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            max-width: 18ch;
+            margin-inline: auto;
+        }
+
+        .landing-hero > p {
+            max-width: 56ch;
+            margin: 0.75rem auto 1.6rem;
+            font-size: 1.08rem;
+            color: var(--muted);
+        }
+
+        .landing-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem 1.5rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .landing-text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-weight: 600;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .landing-text-link:hover {
+            color: var(--blue);
+            text-decoration: underline;
+        }
+
+        .neighborhood-scene {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem 1.25rem 1rem;
+            box-shadow: var(--shadow);
+        }
+
+        .scene-caption {
+            display: block;
+            margin-top: 0.65rem;
+            font-size: 0.86rem;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .landing-section {
+            scroll-margin-top: 5rem;
+        }
+
+        .landing-section-heading {
+            max-width: 54ch;
+            margin-bottom: 2rem;
+        }
+
+        .landing-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .landing-service {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.6rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--sky);
+            color: var(--navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.1rem;
+        }
+
+        .service-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .service-note {
+            margin-top: auto;
+            padding-top: 1rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        .landing-access {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 2rem;
+            align-items: center;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .access-steps {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .access-steps li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 1.15rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+
+        .access-steps li > span {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .access-steps h3 {
+            margin-bottom: 0.2rem;
+        }
+
+        .landing-faq {
+            display: grid;
+            grid-template-columns: 0.85fr 1.35fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .faq-items {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .faq-items details {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.2rem;
+        }
+
+        .faq-items summary {
+            font-weight: 600;
+            color: var(--navy);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .faq-items summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-items summary::after {
+            content: "+";
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .faq-items details[open] summary::after {
+            content: "−";
+        }
+
+        .faq-items details p {
+            margin-top: 0.75rem;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .landing-cta {
+            text-align: center;
+            background: var(--navy);
+            color: #fff;
+            padding: 3rem 1.75rem;
+            border-radius: var(--radius-lg);
+        }
+
+        .landing-cta .eyebrow {
+            color: var(--sky);
+        }
+
+        .landing-cta h2 {
+            color: #fff;
+            font-size: clamp(1.65rem, 3vw, 2.3rem);
+        }
+
+        .landing-cta p {
+            color: rgba(255, 255, 255, 0.82);
+            margin-bottom: 1.4rem;
+        }
+
+        .landing-cta .button {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .landing-cta .button:hover {
+            background: #fff;
+            color: var(--navy);
+        }
+
+        /* Login View */
+        .resident-login {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 2.5rem;
+            align-items: center;
+            min-height: calc(100vh - 180px);
+            padding: 1rem 0;
+        }
+
+        .login-illustration {
+            margin: 1.5rem 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1rem;
+        }
+
+        .login-account-note {
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .login-panel {
+            padding: 2.1rem;
+        }
+
+        .login-panel form button[type="submit"] {
+            width: 100%;
+            margin-top: 0.4rem;
+        }
+
+        .login-field-error {
+            color: var(--danger);
+            font-size: 0.84rem;
+            margin-top: 0.3rem;
+        }
+
+        .login-help {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin: 1.15rem 0 0.85rem;
+        }
+
+        .demo-accounts {
+            margin-top: 1.25rem;
+            padding-top: 1.1rem;
+            border-top: 1px dashed var(--border-strong);
+        }
+
+        .demo-accounts-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--muted);
+            margin-bottom: 0.55rem;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .demo-btn {
+            background: var(--bg);
+            color: var(--navy);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            padding: 0.5rem 0.65rem;
+            font-size: 0.82rem;
+            justify-content: flex-start;
+            text-align: left;
+        }
+
+        .demo-btn:hover {
+            background: var(--sky);
+            color: var(--navy);
+        }
+
+        .demo-btn small {
+            display: block;
+            font-weight: 400;
+            color: var(--muted);
+            font-size: 0.73rem;
+        }
+
+        /* Community Feed & Profile (feed.css) */
+        .community-feed {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feed-cover {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 1.5rem;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feed-cover h1 span {
+            color: var(--blue);
+        }
+
+        .feed-cover-art {
+            width: 100%;
+            max-width: 340px;
+            justify-self: end;
+            border-radius: 18px;
+        }
+
+        .feed-columns {
+            display: grid;
+            grid-template-columns: 240px minmax(0, 1fr) 260px;
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .feed-left, .feed-right {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: sticky;
+            top: 5.5rem;
+        }
+
+        .feed-profile {
+            text-align: center;
+        }
+
+        .feed-avatar-large {
+            width: 68px;
+            height: 68px;
+            font-size: 1.5rem;
+            margin: 0 auto 0.75rem;
+        }
+
+        .feed-profile h2 {
+            font-size: 1.12rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .feed-profile h2 a {
+            text-decoration: none;
+        }
+
+        .feed-nav {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.6rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .feed-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.92rem;
+        }
+
+        .feed-nav a span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--blue);
+        }
+
+        .feed-nav a[aria-current="page"], .feed-nav a:hover {
+            background: var(--bg);
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .feed-main {
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .feed-person {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .feed-person h2, .feed-person h3 {
+            margin: 0;
+            font-size: 1.02rem;
+        }
+
+        .feed-person h3 a {
+            text-decoration: none;
+        }
+
+        .feed-composer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .feed-section-heading {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding: 0.25rem 0.2rem 0;
+        }
+
+        .feed-section-heading h2 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .feed-posts {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .feed-body {
+            white-space: pre-line;
+            margin-bottom: 0.85rem;
+        }
+
+        .feed-post-photo {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            margin-bottom: 0.9rem;
+        }
+
+        .feed-post-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.65rem 1rem;
+            padding: 0.65rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 0.9rem;
+        }
+
+        .feed-post-actions form {
+            margin: 0;
+        }
+
+        .feed-like {
+            background: var(--bg);
+            color: var(--navy);
+            border: 1px solid var(--border-strong);
+            padding: 0.4rem 0.85rem;
+            font-size: 0.86rem;
+        }
+
+        .feed-like[aria-pressed="true"] {
+            background: var(--sky);
+            border-color: var(--blue);
+            color: var(--navy);
+        }
+
+        .feed-post-actions .btn-link-danger,
+        .feed-comment .btn-link-danger {
+            background: transparent;
+            color: var(--danger);
+            padding: 0.25rem 0.5rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        .feed-post-actions .btn-link-danger:hover,
+        .feed-comment .btn-link-danger:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .feed-comment-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .feed-comment {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.7rem;
+            background: var(--bg);
+            padding: 0.75rem 0.9rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .feed-comment .feed-avatar {
+            width: 34px;
+            height: 34px;
+            font-size: 0.85rem;
+        }
+
+        .feed-comment strong a {
+            text-decoration: none;
+            font-size: 0.92rem;
+        }
+
+        .feed-comment .feed-body {
+            margin: 0.2rem 0 0.25rem;
+            font-size: 0.92rem;
+        }
+
+        .feed-comment time {
+            font-size: 0.78rem;
+            margin-right: 0.5rem;
+        }
+
+        .feed-comment form {
+            display: inline;
+        }
+
+        .feed-comment-form button {
+            padding: 0.48rem 0.95rem;
+            font-size: 0.86rem;
+        }
+
+        .feed-stat {
+            margin-top: 1rem;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--sky-soft);
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .feed-stat strong {
+            font-size: 1.6rem;
+            color: var(--navy);
+        }
+
+        .feed-guidelines {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+        }
+
+        .feed-guidelines ol {
+            padding-left: 1.2rem;
+            margin: 0.5rem 0 0.85rem;
+            font-size: 0.92rem;
+        }
+
+        .feed-guidelines li {
+            margin-bottom: 0.35rem;
+        }
+
+        .feed-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Profile Show */
+        .community-profile {
+            max-width: 560px;
+            padding: 2rem;
+        }
+
+        .profile-portrait {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            background: var(--sky);
+            color: var(--navy);
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px var(--border-strong);
+            margin-bottom: 1rem;
+        }
+
+        .community-profile dl {
+            display: grid;
+            grid-template-columns: 130px 1fr;
+            gap: 0.55rem 1rem;
+            margin: 1.1rem 0 1.5rem;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .community-profile dt {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .community-profile dd {
+            margin: 0;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        /* Chat / Direct Messages (chat.css) */
+        .chat-page-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .chat-blue {
+            color: var(--blue);
+        }
+
+        .chat-workspace {
+            display: grid;
+            grid-template-columns: 330px minmax(0, 1fr);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            min-height: 580px;
+        }
+
+        .chat-sidebar {
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            background: #fcfbf7;
+        }
+
+        .chat-sidebar-head {
+            padding: 1.15rem 1.2rem 0.75rem;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .chat-sidebar-head h2 {
+            margin: 0;
+            font-size: 1.15rem;
+        }
+
+        .chat-search {
+            padding: 0 1.2rem 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chat-search label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 0.3rem;
+        }
+
+        .chat-search-row {
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        .chat-search-row button {
+            padding: 0.5rem 0.9rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .chat-contacts {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-contact {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.9rem 1.2rem;
+            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.15s ease;
+        }
+
+        .chat-contact:hover {
+            background: rgba(189, 225, 249, 0.25);
+        }
+
+        .chat-contact.is-selected {
+            background: var(--sky-soft);
+            border-left: 4px solid var(--blue);
+            padding-left: calc(1.2rem - 4px);
+        }
+
+        .chat-contact-copy {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-contact-copy strong {
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        .chat-contact-role {
+            font-size: 0.76rem;
+            color: var(--blue);
+            font-weight: 600;
+        }
+
+        .chat-preview {
+            font-size: 0.84rem;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 0.15rem;
+        }
+
+        .chat-contact-time {
+            font-size: 0.75rem;
+            color: var(--muted);
+            flex-shrink: 0;
+        }
+
+        .chat-empty-list {
+            padding: 1.5rem 1.2rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .chat-conversation {
+            display: flex;
+            flex-direction: column;
+            min-height: 580px;
+        }
+
+        .chat-conversation-head {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 1rem 1.35rem;
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .chat-back {
+            display: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .chat-person {
+            flex: 1;
+        }
+
+        .chat-person h2 {
+            margin: 0;
+            font-size: 1.05rem;
+        }
+
+        .chat-person span {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .chat-history {
+            flex: 1;
+            padding: 1.25rem 1.35rem;
+            overflow-y: auto;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-privacy {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--muted);
+            background: rgba(255, 255, 255, 0.75);
+            padding: 0.4rem 0.85rem;
+            border-radius: 999px;
+            align-self: center;
+            border: 1px solid var(--border);
+        }
+
+        .chat-message-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .chat-message {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .chat-message.is-own {
+            justify-content: flex-end;
+        }
+
+        .chat-message article {
+            max-width: min(76%, 480px);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px 16px 16px 4px;
+            padding: 0.7rem 0.95rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chat-message.is-own article {
+            background: var(--navy);
+            color: #fff;
+            border-color: var(--navy);
+            border-radius: 16px 16px 4px 16px;
+        }
+
+        .chat-message-author {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: var(--blue);
+        }
+
+        .chat-message.is-own .chat-message-author {
+            color: var(--sky);
+        }
+
+        .chat-message article p {
+            margin: 0 0 0.3rem;
+            white-space: pre-line;
+            font-size: 0.94rem;
+        }
+
+        .chat-message article time {
+            display: block;
+            font-size: 0.72rem;
+            opacity: 0.72;
+            text-align: right;
+        }
+
+        .chat-first-message {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--muted);
+        }
+
+        .chat-composer {
+            padding: 1rem 1.35rem;
+            background: #fff;
+            border-top: 1px solid var(--border);
+        }
+
+        .chat-composer label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 0.35rem;
+        }
+
+        .chat-compose-row {
+            display: flex;
+            gap: 0.65rem;
+            align-items: flex-end;
+        }
+
+        .chat-compose-row button {
+            flex-shrink: 0;
+        }
+
+        .chat-onboarding {
+            margin: auto;
+            text-align: center;
+            max-width: 380px;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .chat-art {
+            width: 148px;
+            margin: 0 auto 1rem;
+        }
+
+        /* Reports */
+        .report-controls {
+            margin-bottom: 1.25rem;
+        }
+
+        .report-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Footer & Back-to-top */
+        .footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, 0.84);
+            padding: 2.5rem 0;
+            margin-top: auto;
+        }
+
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+        }
+
+        .footer-wordmark {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.25;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .footer-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.4rem;
+        }
+
+        .reset-demo-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--sky);
+            border: 1px solid rgba(189, 225, 249, 0.3);
+            padding: 0.3rem 0.75rem;
+            font-size: 0.78rem;
+            border-radius: 999px;
+        }
+
+        .reset-demo-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff;
+        }
+
+        .back-to-top {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 40;
+            box-shadow: var(--shadow);
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .back-to-top[hidden] {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .feed-columns {
+                grid-template-columns: 1fr;
+            }
+            .feed-left, .feed-right {
+                position: static;
+            }
+            .feed-cover {
+                grid-template-columns: 1fr;
+            }
+            .feed-cover-art {
+                justify-self: start;
+            }
+            .grid.form-layout,
+            .landing-access,
+            .landing-faq,
+            .resident-login {
+                grid-template-columns: 1fr;
+            }
+            .chat-workspace {
+                grid-template-columns: 1fr;
+            }
+            .chat-workspace.has-conversation .chat-sidebar {
+                display: none;
+            }
+            .chat-workspace:not(.has-conversation) .chat-conversation {
+                display: none;
+            }
+            .chat-back {
+                display: inline-flex;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .mobile-menu {
+                display: inline-flex;
+                padding: 0.45rem 0.9rem;
+                font-size: 0.86rem;
+            }
+            .nav {
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav.is-open {
+                display: flex;
+            }
+            .role-switcher-pill span {
+                display: none;
+            }
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-meta {
+                align-items: flex-start;
+            }
+        }
+
+        /* Print Styles from reports/index.blade.php */
+        @media print {
+            @page { size: A4 landscape; margin: 12mm; }
+            .top, .footer, .skip-link, .report-controls, .alert, .back-to-top { display: none !important; }
+            body { background: white; color: black; font-size: 10pt; }
+            .main-shell { width: 100%; max-width: none; margin: 0; padding: 0; }
+            .card, .surface { box-shadow: none; background: white; padding: 8px; border: 1px solid #ccc; }
+            .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+            .metric { font-size: 14pt; }
+            .table-wrap { overflow: visible; }
+            .table { width: 100%; min-width: 0; table-layout: fixed; }
+            .table th, .table td { overflow-wrap: anywhere; padding: 6px; }
+            thead { display: table-header-group; }
+            tr { break-inside: avoid; }
+            h2 { break-after: avoid; }
+        }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#konten">Lewati ke konten</a>
+
+<header id="app-header" class="top"></header>
+
+<main class="shell main-shell" id="konten">
+    <div id="flash-region"></div>
+    <div id="app-view"></div>
+</main>
+
+<footer class="footer">
+    <div class="shell footer-inner">
+        <span class="footer-wordmark">Tetangga dekat.<br>Lingkungan terawat.</span>
+        <div class="footer-meta">
+            <p>Rukun Warga / Ruang bersama untuk lingkungan<br>yang aman, terbuka, dan saling menjaga.</p>
+            <button type="button" class="reset-demo-btn" id="reset-demo-data">Atur ulang data contoh</button>
+        </div>
+    </div>
+</footer>
+
+<button id="back-to-top" class="back-to-top" type="button" aria-label="Kembali ke atas" hidden>↑ <span>Ke atas</span></button>
+
+<script>
+(() => {
+    'use strict';
+
+    const STORAGE_KEY = 'rukun_warga_frontend_v1';
+
+    const ROLE_LABELS = {
+        admin: 'Administrator',
+        rt: 'Ketua RT',
+        security: 'Petugas keamanan',
+        warga: 'Warga'
+    };
+
+    const ROLE_LABELS_SHORT = {
+        admin: 'Admin',
+        rt: 'Ketua RT',
+        security: 'Petugas keamanan',
+        warga: 'Warga'
+    };
+
+    const MONTHS_ID = [
+        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const MONTHS_SHORT_ID = [
+        'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+        'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+    ];
+
+    function nowMonthStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function prevMonthStr() {
+        const d = new Date();
+        d.setMonth(d.getMonth() - 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function createInitialState() {
+        const curMonth = nowMonthStr();
+        const prevMonth = prevMonthStr();
+        const [curY, curM] = curMonth.split('-').map(Number);
+        const [prevY, prevM] = prevMonth.split('-').map(Number);
+
+        const iso = (y, m, day, hr = 9, min = 30) =>
+            new Date(y, m - 1, day, hr, min).toISOString();
+
+        return {
+            currentUserId: null,
+            settings: {
+                monthlyDue: 75000,
+                dueDay: 10
+            },
+            users: [
+                { id: 1, name: 'Budi Santoso', email: 'admin@rukunwarga.id', password: 'password', role: 'admin', avatar: null, createdAt: iso(prevY, prevM, 1, 8, 0) },
+                { id: 2, name: 'Hendra Wijaya', email: 'rt@rukunwarga.id', password: 'password', role: 'rt', avatar: null, createdAt: iso(prevY, prevM, 1, 8, 15) },
+                { id: 3, name: 'Slamet Riyadi', email: 'keamanan@rukunwarga.id', password: 'password', role: 'security', avatar: null, createdAt: iso(prevY, prevM, 2, 7, 30) },
+                { id: 4, name: 'Siti Rahmawati', email: 'siti@rukunwarga.id', password: 'password', role: 'warga', avatar: null, createdAt: iso(prevY, prevM, 3, 10, 0) },
+                { id: 5, name: 'Andi Pratama', email: 'andi@rukunwarga.id', password: 'password', role: 'warga', avatar: null, createdAt: iso(prevY, prevM, 4, 14, 20) },
+                { id: 6, name: 'Dewi Lestari', email: 'dewi@rukunwarga.id', password: 'password', role: 'warga', avatar: null, createdAt: iso(prevY, prevM, 5, 16, 45) }
+            ],
+            posts: [
+                {
+                    id: 101,
+                    userId: 2,
+                    body: 'Selamat pagi Bapak/Ibu warga RT 04. Hari Minggu besok pukul 07.00 kita adakan kerja bakti membersihkan saluran air depan blok A sampai blok C. Mohon kehadiran dan partisipasinya ya, terima kasih!',
+                    photo: null,
+                    createdAt: iso(curY, curM, 3, 7, 45),
+                    likes: [1, 4, 5],
+                    comments: [
+                        { id: 201, userId: 4, body: 'Siap Pak RT, nanti saya sekalian bawakan teh hangat dan gorengan untuk warga.', createdAt: iso(curY, curM, 3, 8, 12) },
+                        { id: 202, userId: 5, body: 'Hadir Pak Hendra! Kebetulan selokan dekat taman memang mulai banyak daun kering.', createdAt: iso(curY, curM, 3, 8, 40) }
+                    ]
+                },
+                {
+                    id: 102,
+                    userId: 3,
+                    body: 'Info keamanan malam: Pos ronda utama sekarang dilengkapi lampu sorot baru. Apabila warga berencana meninggalkan rumah lebih dari 2 hari, silakan titip pesan ke petugas agar ikut dipantau saat patroli keliling.',
+                    photo: null,
+                    createdAt: iso(curY, curM, 2, 20, 15),
+                    likes: [1, 2, 4, 6],
+                    comments: [
+                        { id: 203, userId: 6, body: 'Terima kasih banyak Pak Slamet dan tim keamanan, jadi makin tenang.', createdAt: iso(curY, curM, 2, 21, 0) }
+                    ]
+                },
+                {
+                    id: 103,
+                    userId: 4,
+                    body: 'Tetangga sekalian, pohon mangga di halaman rumah sedang berbuah banyak. Silakan mampir ambil sore ini di rumah No. 12 ya!',
+                    photo: null,
+                    createdAt: iso(curY, curM, 1, 15, 30),
+                    likes: [2, 6],
+                    comments: []
+                }
+            ],
+            messages: [
+                { id: 301, senderId: 3, recipientId: 4, body: 'Selamat sore Bu Siti, paket kiriman kurir tadi sudah dititipkan di pos keamanan sesuai pesan Ibu.', createdAt: iso(curY, curM, 2, 16, 10) },
+                { id: 302, senderId: 4, recipientId: 3, body: 'Terima kasih banyak Pak Slamet! Nanti sepulang kerja saya ambil ke pos ya.', createdAt: iso(curY, curM, 2, 16, 22) },
+                { id: 303, senderId: 1, recipientId: 4, body: 'Halo Bu Siti, akun warga Ibu sudah aktif. Silakan gunakan menu Kabar Warga dan Iuran sesuai kebutuhan.', createdAt: iso(curY, curM, 1, 9, 0) },
+                { id: 304, senderId: 5, recipientId: 1, body: 'Pak Budi, minggu depan adik saya menginap 4 hari, apakah perlu lapor tamu di pos?', createdAt: iso(curY, curM, 3, 11, 5) },
+                { id: 305, senderId: 1, recipientId: 5, body: 'Betul Pak Andi, cukup sampaikan ke Pak Slamet di pos keamanan atau lewat menu Pesan ini saja.', createdAt: iso(curY, curM, 3, 11, 18) }
+            ],
+            payments: [
+                { id: 401, userId: 4, month: prevMonth, amount: 75000, recorderId: 2, createdAt: iso(prevY, prevM, 6, 10, 0) },
+                { id: 402, userId: 5, month: prevMonth, amount: 75000, recorderId: 2, createdAt: iso(prevY, prevM, 7, 11, 15) },
+                { id: 403, userId: 6, month: prevMonth, amount: 75000, recorderId: 1, createdAt: iso(prevY, prevM, 8, 16, 0) },
+                { id: 404, userId: 4, month: curMonth, amount: 75000, recorderId: 2, createdAt: iso(curY, curM, 4, 9, 20) },
+                { id: 405, userId: 5, month: curMonth, amount: 75000, recorderId: 1, createdAt: iso(curY, curM, 5, 19, 10) }
+            ],
+            cashEntries: [
+                { id: 501, type: 'deposit', amount: 250000, description: 'Donasi sukarela warga untuk perbaikan pos ronda', userId: 2, createdAt: iso(prevY, prevM, 10, 14, 0) },
+                { id: 502, type: 'expense', amount: 120000, description: 'Pembelian bohlam lampu jalan blok B', userId: 2, createdAt: iso(prevY, prevM, 18, 17, 30) },
+                { id: 503, type: 'deposit', amount: 150000, description: 'Sumbangan kas dari kegiatan bazar minggu pagi', userId: 3, createdAt: iso(curY, curM, 2, 11, 45) },
+                { id: 504, type: 'expense', amount: 95000, description: 'Pembelian sapu lidi, kantong sampah, dan konsumsi ronda', userId: 1, createdAt: iso(curY, curM, 4, 15, 20) }
+            ],
+            nextId: 1000
+        };
+    }
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && Array.isArray(parsed.users)) return parsed;
+            }
+        } catch (_) {}
+        const initial = createInitialState();
+        saveState(initial);
+        return initial;
+    }
+
+    function saveState(st = state) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (_) {}
+    }
+
+    let state = loadState();
+    let flash = null;
+
+    function genId() {
+        state.nextId = (state.nextId || 1000) + 1;
+        return state.nextId;
+    }
+
+    function esc(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function formatRupiah(n) {
+        const num = Number(n) || 0;
+        const sign = num < 0 ? '-' : '';
+        return sign + 'Rp ' + Math.abs(Math.round(num)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function formatMonthLabel(ym) {
+        if (!ym) return '—';
+        const [y, m] = ym.split('-').map(Number);
+        return `${MONTHS_ID[(m || 1) - 1]} ${y}`;
+    }
+
+    function formatDateDMY(isoStr, sep = '/') {
+        if (!isoStr) return '—';
+        const d = new Date(isoStr);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        return `${dd}${sep}${mm}${sep}${d.getFullYear()}`;
+    }
+
+    function formatDateShortMonth(isoStr) {
+        const d = new Date(isoStr);
+        return `${String(d.getDate()).padStart(2, '0')} ${MONTHS_SHORT_ID[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function formatDateTime(isoStr, dot = true) {
+        const d = new Date(isoStr);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        if (dot) {
+            return `${dd} ${MONTHS_SHORT_ID[d.getMonth()]} ${d.getFullYear()} · ${hh}:${min}`;
+        }
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        return `${dd}/${mm}/${d.getFullYear()} ${hh}:${min}`;
+    }
+
+    function formatDayMonth(isoStr) {
+        const d = new Date(isoStr);
+        return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function getUser(id) {
+        return state.users.find(u => u.id === Number(id)) || null;
+    }
+
+    function currentUser() {
+        return state.currentUserId ? getUser(state.currentUserId) : null;
+    }
+
+    function initialOf(name) {
+        const s = String(name || 'W').trim();
+        return (s[0] || 'W').toUpperCase();
+    }
+
+    function renderAvatar(user, extraClass = '') {
+        const cls = ['avatar', extraClass].filter(Boolean).join(' ');
+        if (user && user.avatar) {
+            return `<span class="${cls}" aria-hidden="true"><img src="${esc(user.avatar)}" alt=""></span>`;
+        }
+        return `<span class="${cls}" aria-hidden="true">${esc(initialOf(user ? user.name : 'Warga'))}</span>`;
+    }
+
+    function setFlash(type, message) {
+        flash = { type, message };
+        renderFlash();
+    }
+
+    function renderFlash() {
+        const region = document.getElementById('flash-region');
+        if (!flash) {
+            region.innerHTML = '';
+            return;
+        }
+        if (flash.type === 'error') {
+            const items = Array.isArray(flash.message) ? flash.message : [flash.message];
+            region.innerHTML = `
+                <div class="alert alert-error" role="alert">
+                    <strong>Periksa kembali isian Anda.</strong>
+                    <ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+                </div>`;
+        } else {
+            region.innerHTML = `
+                <div class="alert" role="status">
+                    <span>${esc(flash.message)}</span>
+                    <button type="button" class="alert-close" id="dismiss-flash" aria-label="Tutup pemberitahuan">✕</button>
+                </div>`;
+            const btn = document.getElementById('dismiss-flash');
+            if (btn) btn.addEventListener('click', () => { flash = null; renderFlash(); });
+        }
+    }
+
+    function parseRoute() {
+        const raw = window.location.hash.replace(/^#/, '') || '/';
+        const [pathPart, queryPart = ''] = raw.split('?');
+        const path = pathPart.startsWith('/') ? pathPart : '/' + pathPart;
+        const params = new URLSearchParams(queryPart);
+        return { path, params };
+    }
+
+    function navigate(hash, keepFlash = false) {
+        if (!keepFlash) flash = null;
+        if (window.location.hash === hash) {
+            render();
+        } else {
+            window.location.hash = hash;
+        }
+    }
+
+    function computeMonthlyFinance(monthYm) {
+        const [year, month] = monthYm.split('-').map(Number);
+        const startOfMonth = new Date(year, month - 1, 1, 0, 0, 0, 0).getTime();
+        const endOfMonth = new Date(year, month, 0, 23, 59, 59, 999).getTime();
+
+        let openingBalance = 0;
+        let monthlyRevenue = 0;
+        let monthlyDeposits = 0;
+        let monthlyExpenses = 0;
+
+        const monthPayments = [];
+        const monthCash = [];
+
+        for (const p of state.payments) {
+            const t = new Date(p.createdAt).getTime();
+            if (t < startOfMonth) {
+                openingBalance += Number(p.amount) || 0;
+            } else if (t >= startOfMonth && t <= endOfMonth) {
+                monthlyRevenue += Number(p.amount) || 0;
+                monthPayments.push(p);
+            }
+        }
+
+        for (const c of state.cashEntries) {
+            const t = new Date(c.createdAt).getTime();
+            const amt = Number(c.amount) || 0;
+            if (t < startOfMonth) {
+                openingBalance += c.type === 'deposit' ? amt : -amt;
+            } else if (t >= startOfMonth && t <= endOfMonth) {
+                if (c.type === 'deposit') monthlyDeposits += amt;
+                else monthlyExpenses += amt;
+                monthCash.push(c);
+            }
+        }
+
+        monthPayments.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        monthCash.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        const monthlyIncome = monthlyRevenue + monthlyDeposits;
+        const netChange = monthlyIncome - monthlyExpenses;
+        const closingBalance = openingBalance + netChange;
+
+        return {
+            openingBalance,
+            monthlyRevenue,
+            monthlyDeposits,
+            monthlyIncome,
+            monthlyExpenses,
+            netChange,
+            closingBalance,
+            monthPayments,
+            monthCash
+        };
+    }
+
+    function paginate(items, page, perPage = 6) {
+        const total = items.length;
+        const lastPage = Math.max(1, Math.ceil(total / perPage));
+        const currentPage = Math.min(Math.max(1, Number(page) || 1), lastPage);
+        const slice = items.slice((currentPage - 1) * perPage, currentPage * perPage);
+        return { items: slice, total, currentPage, lastPage, hasPages: lastPage > 1 };
+    }
+
+    function buildQuery(basePath, obj) {
+        const sp = new URLSearchParams();
+        Object.entries(obj).forEach(([k, v]) => {
+            if (v !== null && v !== undefined && v !== '') sp.set(k, v);
+        });
+        const q = sp.toString();
+        return `#${basePath}${q ? '?' + q : ''}`;
+    }
+
+    function readImageFile(file, maxMB = 4) {
+        return new Promise((resolve, reject) => {
+            if (!file) return resolve(null);
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                return reject('Format foto harus JPG, PNG, atau WebP.');
+            }
+            if (file.size > maxMB * 1024 * 1024) {
+                return reject(`Ukuran foto melebihi batas ${maxMB} MB.`);
+            }
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject('Gagal membaca file gambar.');
+            reader.readAsDataURL(file);
+        });
+    }
+
+    /* Header Rendering */
+    function renderHeader(path) {
+        const header = document.getElementById('app-header');
+        if (path === '/login') {
+            header.hidden = true;
+            header.innerHTML = '';
+            return;
+        }
+        header.hidden = false;
+        const user = currentUser();
+        header.className = 'top' + (user ? ' top--signed-in' : '');
+
+        const curAttr = (prefixes) => {
+            const list = Array.isArray(prefixes) ? prefixes : [prefixes];
+            const active = list.some(p => path === p || (p.endsWith('*') && path.startsWith(p.slice(0, -1))));
+            return active ? 'aria-current="page"' : '';
+        };
+
+        const switcherOptions = state.users.map(u =>
+            `<option value="${u.id}" ${user && u.id === user.id ? 'selected' : ''}>${esc(u.name)} (${esc(ROLE_LABELS_SHORT[u.role] || u.role)})</option>`
+        ).join('');
+
+        header.innerHTML = `
+            <div class="shell top-inner">
+                <a class="brand" href="#/">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <span>rukun warga<small>Saling terhubung. Saling menjaga.</small></span>
+                </a>
+                <div class="header-actions">
+                    ${user ? `
+                        <label class="role-switcher-pill" title="Ganti akun demo dengan cepat">
+                            <span>Demo:</span>
+                            <select id="quick-user-switch" aria-label="Ganti akun demo">${switcherOptions}</select>
+                        </label>
+                        <div class="user-label">
+                            <a href="#/profile">${esc(user.name)}</a>
+                            <span>${esc(ROLE_LABELS[user.role] || user.role)}</span>
+                        </div>
+                        <button class="mobile-menu" type="button" id="mobile-menu-btn" aria-controls="main-navigation" aria-expanded="false">Menu</button>
+                    ` : `
+                        <a class="button" href="#/login">Masuk <span aria-hidden="true">↗</span></a>
+                    `}
+                </div>
+            </div>
+            ${user ? `
+            <nav id="main-navigation" class="shell nav" aria-label="Navigasi utama">
+                <div class="nav-group">
+                    <span class="nav-group-title">Lingkungan</span>
+                    <a href="#/dashboard" ${curAttr('/dashboard')}>Ringkasan</a>
+                    <a href="#/posts" ${curAttr('/posts')}>Kabar warga</a>
+                    ${['admin', 'security', 'warga'].includes(user.role) ? `<a href="#/messages" ${curAttr('/messages')}>Pesan</a>` : ''}
+                </div>
+                <div class="nav-group">
+                    <span class="nav-group-title">Keuangan</span>
+                    ${['admin', 'rt', 'warga'].includes(user.role) ? `<a href="#/payments" ${curAttr('/payments')}>Iuran keamanan</a>` : ''}
+                    ${['admin', 'rt', 'security'].includes(user.role) ? `<a href="#/cash" ${curAttr('/cash')}>Buku kas</a>` : ''}
+                    ${['admin', 'rt'].includes(user.role) ? `<a href="#/reports" ${curAttr('/reports')}>Laporan</a>` : ''}
+                </div>
+                <div class="nav-group">
+                    <span class="nav-group-title">Akun &amp; administrasi</span>
+                    <a href="#/profile" ${curAttr(['/profile', '/profiles/*'])}>Profil saya</a>
+                    ${user.role === 'admin' ? `
+                        <a href="#/users" ${curAttr('/users*')}>Data warga</a>
+                        <a href="#/settings" ${curAttr('/settings')}>Pengaturan</a>
+                    ` : ''}
+                </div>
+                <form id="logout-form"><button type="submit">Keluar</button></form>
+            </nav>
+            ` : ''}
+        `;
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        if (mobileBtn) {
+            mobileBtn.addEventListener('click', function () {
+                const nav = document.getElementById('main-navigation');
+                const open = nav.classList.toggle('is-open');
+                this.setAttribute('aria-expanded', String(open));
+            });
+        }
+
+        const quickSwitch = document.getElementById('quick-user-switch');
+        if (quickSwitch) {
+            quickSwitch.addEventListener('change', (e) => {
+                state.currentUserId = Number(e.target.value);
+                saveState();
+                const u = currentUser();
+                setFlash('status', `Beralih akun ke ${u.name} (${ROLE_LABELS[u.role]}).`);
+                render();
+            });
+        }
+
+        const logoutForm = document.getElementById('logout-form');
+        if (logoutForm) {
+            logoutForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.currentUserId = null;
+                saveState();
+                setFlash('status', 'Anda telah keluar dari sesi akun.');
+                navigate('#/', true);
+            });
+        }
+    }
+
+    /* Views */
+    function renderWelcome() {
+        document.title = 'Selamat datang · Rukun Warga';
+        const loggedIn = Boolean(currentUser());
+        const ctaHref = loggedIn ? '#/dashboard' : '#/login';
+        const ctaLabel = loggedIn ? 'Buka dasbor' : 'Masuk ke lingkungan';
+        const accessLabel = loggedIn ? 'Kembali ke dasbor' : 'Sudah punya akun? Masuk';
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+        <div class="landing">
+            <section class="landing-hero" aria-labelledby="landing-title">
+                <span class="landing-badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 6v6c0 5-8 9-8 9s-8-4-8-9V6z"/><path d="m8 12 3 3 5-6"/></svg>
+                    Dari tetangga, untuk tetangga
+                </span>
+                <h1 id="landing-title">Rumah terasa nyaman.<br>Lingkungan terasa dekat.</h1>
+                <p>Kabar warga, komunikasi dengan pengurus, dan urusan iuran. Satu ruang bersama untuk lingkungan yang saling menjaga.</p>
+                <div class="landing-actions">
+                    <a class="button" href="${ctaHref}">${ctaLabel} <span aria-hidden="true">↗</span></a>
+                    <a class="landing-text-link" href="#ruang-bersama" id="scroll-ruang-bersama">Kenali ruang kita <span aria-hidden="true">↓</span></a>
+                </div>
+                <div class="neighborhood-scene" aria-hidden="true">
+                    <svg viewBox="0 0 1120 330" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="558" cy="174" r="145" fill="#bde1f9"/>
+                        <path d="M82 94h82m-41-20h65M884 67h74m-29 20h62" stroke="#bde1f9" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M48 292h1024" stroke="#13426f" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M107 291v-80m-17 28 17 19 20-30" stroke="#13426f" stroke-width="7" stroke-linecap="round"/>
+                        <circle cx="108" cy="193" r="40" fill="#2e96ff"/><circle cx="85" cy="219" r="25" fill="#2e96ff"/><circle cx="132" cy="217" r="28" fill="#2e96ff"/>
+                        <path d="M177 291V174l109-77 108 77v117" fill="#fff" stroke="#13426f" stroke-width="3"/>
+                        <path d="m159 179 127-91 127 91" stroke="#13426f" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M204 202h45v42h-45zM318 202h45v42h-45z" fill="#bde1f9" stroke="#13426f" stroke-width="3"/>
+                        <path d="M268 291v-74a19 19 0 0 1 38 0v74" fill="#2e96ff" stroke="#13426f" stroke-width="3"/>
+                        <circle cx="297" cy="257" r="3" fill="#13426f"/>
+                        <path d="M226 203v40m114-40v40" stroke="#13426f" stroke-width="3"/>
+                        <path d="M430 291V143l130-86 129 86v148" fill="#f9f7f0" stroke="#13426f" stroke-width="3"/>
+                        <path d="m411 148 149-100 149 100" stroke="#2e96ff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M628 92V55h25v54" fill="#13426f"/>
+                        <path d="M456 180h51v53h-51zM610 180h51v53h-51z" fill="#bde1f9" stroke="#13426f" stroke-width="3"/>
+                        <path d="M482 181v51m153-51v51m-178-26h49m105 0h49" stroke="#13426f" stroke-width="3"/>
+                        <path d="M535 291v-87a25 25 0 0 1 50 0v87" fill="#13426f"/>
+                        <circle cx="574" cy="248" r="3" fill="#f9f7f0"/>
+                        <path d="M522 291h77l21 22H501z" fill="#bde1f9"/>
+                        <rect x="752" y="189" width="151" height="102" rx="3" fill="#fff" stroke="#13426f" stroke-width="3"/>
+                        <path d="m740 188 20-36h137l20 36z" fill="#13426f"/>
+                        <rect x="771" y="210" width="67" height="40" rx="3" fill="#bde1f9" stroke="#13426f" stroke-width="3"/>
+                        <path d="M851 291v-80h33v80" fill="#2e96ff" stroke="#13426f" stroke-width="3"/>
+                        <path d="M807 211v38" stroke="#13426f" stroke-width="3"/>
+                        <path d="M970 291V173m-18 47 18 20 23-28" stroke="#13426f" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M970 127c-36 0-57 78-44 91 13 14 77 14 89 0 13-13-9-91-45-91Z" fill="#2e96ff"/>
+                        <path d="M163 292v-29m-15 29v-20m561 20v-26m15 26v-19m310 19v-20" stroke="#13426f" stroke-width="5" stroke-linecap="round"/>
+                        <circle cx="716" cy="80" r="42" fill="#13426f"/>
+                        <path d="m716 56 21 8v15c0 15-21 27-21 27s-21-12-21-27V64z" fill="#bde1f9"/>
+                        <path d="m705 80 8 8 15-17" stroke="#13426f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="scene-caption">Bersama merawat tempat kita pulang.</span>
+                </div>
+            </section>
+
+            <section class="landing-section" id="ruang-bersama" aria-labelledby="services-title">
+                <div class="landing-section-heading">
+                    <span class="eyebrow">Ruang bersama</span>
+                    <h2 id="services-title">Urusan lingkungan,<br>lebih mudah terhubung.</h2>
+                    <p>Dari kabar sehari-hari sampai catatan iuran, temukan yang Anda perlukan sesuai akses akun.</p>
+                </div>
+                <div class="landing-services">
+                    <article class="landing-service">
+                        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 6h22v16H14l-7 5v-5H5z"/><path d="M10 12h12m-12 5h8"/></svg></span>
+                        <h3>Kabar dari sebelah rumah.</h3>
+                        <p>Bagikan informasi, baca kabar warga, dan ikut dalam percakapan lingkungan.</p>
+                        <span class="service-note">Tetap dekat, tetap tahu.</span>
+                    </article>
+                    <article class="landing-service">
+                        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 3 11 4v9c0 7-11 13-11 13S5 23 5 16V7z"/><path d="m11 15 4 4 7-8"/></svg></span>
+                        <h3>Saling menjaga, bersama.</h3>
+                        <p>Sampaikan hal yang perlu dibicarakan kepada admin atau petugas keamanan melalui pesan pribadi.</p>
+                        <span class="service-note">Komunikasi yang lebih mudah.</span>
+                    </article>
+                    <article class="landing-service">
+                        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="25" rx="3"/><path d="M11 10h10m-10 6h10m-10 6h5"/></svg></span>
+                        <h3>Iuran jelas, lebih tenang.</h3>
+                        <p>Lihat jadwal dan catatan pembayaran Anda. Pengurus mengelola kas dan laporan sesuai perannya.</p>
+                        <span class="service-note">Catatan rapi, mudah dipantau.</span>
+                    </article>
+                </div>
+            </section>
+
+            <section class="landing-access landing-section" aria-labelledby="access-title">
+                <div>
+                    <span class="eyebrow">Mulai dari lingkungan sendiri</span>
+                    <h2 id="access-title">Satu akun.<br>Lebih banyak kedekatan.</h2>
+                    <p>Ruang ini diperuntukkan bagi warga dan pengurus lingkungan. Akun dibuat oleh admin, bukan melalui pendaftaran umum.</p>
+                    <a class="landing-text-link" href="${ctaHref}">${accessLabel} <span aria-hidden="true">↗</span></a>
+                </div>
+                <ol class="access-steps">
+                    <li><span>1</span><div><h3>Hubungi pengurus</h3><p>Minta akun kepada admin lingkungan Anda.</p></div></li>
+                    <li><span>2</span><div><h3>Masuk dengan akun Anda</h3><p>Gunakan alamat email dan kata sandi yang telah diberikan.</p></div></li>
+                    <li><span>3</span><div><h3>Temukan ruang bersama</h3><p>Baca kabar dan gunakan menu yang tersedia untuk peran Anda.</p></div></li>
+                </ol>
+            </section>
+
+            <section class="landing-faq landing-section" aria-labelledby="faq-title">
+                <div>
+                    <span class="eyebrow">Biar lebih jelas</span>
+                    <h2 id="faq-title">Ada yang ingin<br>Anda ketahui?</h2>
+                </div>
+                <div class="faq-items">
+                    <details><summary>Bagaimana cara mendapatkan akun?</summary><p>Hubungi admin atau pengurus lingkungan. Admin membuat dan mengelola akun warga sehingga akses tetap sesuai dengan lingkungan Anda.</p></details>
+                    <details><summary>Apakah semua akun memiliki menu yang sama?</summary><p>Tidak. Menu mengikuti peran akun, seperti warga, petugas keamanan, RT, atau admin. Setelah masuk, Anda hanya akan melihat menu yang tersedia untuk peran Anda.</p></details>
+                    <details><summary>Bagaimana jika saya tidak bisa masuk?</summary><p>Periksa kembali alamat email dan kata sandi. Jika tetap tidak bisa masuk atau lupa kata sandi, hubungi admin lingkungan untuk bantuan akses akun.</p></details>
+                    <details><summary>Apakah pesan merupakan layanan darurat?</summary><p>Bukan. Pesan digunakan untuk komunikasi dengan admin atau petugas keamanan dan tidak menjamin respons langsung. Dalam keadaan darurat, hubungi petugas setempat atau layanan darurat secara langsung.</p></details>
+                </div>
+            </section>
+
+            <section class="landing-cta" aria-labelledby="cta-title">
+                <span class="eyebrow">Tetangga dekat. Lingkungan terawat.</span>
+                <h2 id="cta-title">Hal baik dimulai<br>dari saling terhubung.</h2>
+                <p>Mari ambil bagian dalam ruang bersama kita.</p>
+                <a class="button" href="${ctaHref}">${ctaLabel} <span aria-hidden="true">↗</span></a>
+            </section>
+        </div>`;
+
+        const scrollLink = document.getElementById('scroll-ruang-bersama');
+        if (scrollLink) {
+            scrollLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('ruang-bersama')?.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    }
+
+    function renderLogin() {
+        document.title = 'Masuk · Rukun Warga';
+        if (currentUser()) {
+            navigate('#/dashboard');
+            return;
+        }
+
+        const demoRoles = [
+            state.users.find(u => u.role === 'admin'),
+            state.users.find(u => u.role === 'rt'),
+            state.users.find(u => u.role === 'security'),
+            state.users.find(u => u.role === 'warga')
+        ].filter(Boolean);
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+        <div class="resident-login">
+            <section class="login-welcome" aria-labelledby="welcome-title">
+                <span class="landing-badge">Ruang bersama kita</span>
+                <h1 id="welcome-title">Selamat kembali,<br>tetangga.</h1>
+                <p>Kabar terbaru, percakapan yang berarti, dan lingkungan yang saling menjaga. Semuanya dimulai dari sini.</p>
+                <div class="login-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 420 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="215" cy="120" r="105" fill="#bde1f9"/>
+                        <path d="M32 220h356" stroke="#13426f" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M111 220V107l95-65 96 65v113" fill="#f9f7f0" stroke="#13426f" stroke-width="3"/>
+                        <path d="m97 111 109-77 110 77" stroke="#2e96ff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M135 135h38v39h-38zm106 0h38v39h-38z" fill="#bde1f9" stroke="#13426f" stroke-width="3"/>
+                        <path d="M188 220v-64a19 19 0 0 1 38 0v64" fill="#13426f"/>
+                        <circle cx="216" cy="186" r="3" fill="#fff"/>
+                        <path d="M62 220v-62m286 62v-62" stroke="#13426f" stroke-width="6"/>
+                        <circle cx="62" cy="147" r="29" fill="#2e96ff"/>
+                        <circle cx="348" cy="147" r="29" fill="#2e96ff"/>
+                        <circle cx="317" cy="55" r="35" fill="#13426f"/>
+                        <path d="m302 55 10 10 20-22" stroke="#bde1f9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <p class="login-account-note">Belum memiliki akun? <strong>Hubungi admin lingkungan.</strong> Akun warga dibuat dan dikelola oleh pengurus.</p>
+            </section>
+            <section class="login-panel surface" aria-labelledby="login-title">
+                <span class="eyebrow">Akses warga &amp; pengurus</span>
+                <h2 id="login-title">Masuk ke akun</h2>
+                <p>Gunakan akun yang terdaftar di lingkungan Anda.</p>
+                <form id="login-form">
+                    <div class="field">
+                        <label for="email">Alamat email</label>
+                        <input id="email" name="email" type="email" autocomplete="username" placeholder="nama@contoh.com" required>
+                        <p class="login-field-error" id="email-error" hidden></p>
+                    </div>
+                    <div class="field">
+                        <label for="password">Kata sandi</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" value="password" required>
+                    </div>
+                    <button type="submit">Masuk <span aria-hidden="true">↗</span></button>
+                </form>
+
+                <div class="demo-accounts">
+                    <div class="demo-accounts-title">Masuk cepat (Akun contoh · sandi: password)</div>
+                    <div class="demo-grid">
+                        ${demoRoles.map(u => `
+                            <button type="button" class="demo-btn" data-demo-id="${u.id}">
+                                <span><strong>${esc(ROLE_LABELS_SHORT[u.role])}</strong><small>${esc(u.name)}</small></span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <p class="login-help">Lupa kata sandi atau kesulitan masuk? Hubungi admin lingkungan untuk bantuan akses.</p>
+                <a class="landing-text-link" href="#/"><span aria-hidden="true">←</span> Kembali ke beranda</a>
+            </section>
+        </div>`;
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const found = state.users.find(u => u.email.toLowerCase() === email && u.password === password);
+            const errEl = document.getElementById('email-error');
+            if (!found) {
+                errEl.hidden = false;
+                errEl.textContent = 'Alamat email atau kata sandi tidak sesuai.';
+                return;
+            }
+            state.currentUserId = found.id;
+            saveState();
+            navigate('#/dashboard');
+        });
+
+        view.querySelectorAll('[data-demo-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                state.currentUserId = Number(btn.dataset.demoId);
+                saveState();
+                navigate('#/dashboard');
+            });
+        });
+    }
+
+    function renderDashboard() {
+        const user = currentUser();
+        document.title = 'Ringkasan · Rukun Warga';
+        const curMonth = nowMonthStr();
+        const view = document.getElementById('app-view');
+
+        if (['admin', 'rt'].includes(user.role)) {
+            const fin = computeMonthlyFinance(curMonth);
+            const chart = [
+                { label: 'Iuran', value: fin.monthlyRevenue },
+                { label: 'Non-iuran', value: fin.monthlyDeposits },
+                { label: 'Pengeluaran', value: fin.monthlyExpenses }
+            ];
+            const maximum = Math.max(1, ...chart.map(c => c.value));
+
+            const recentPayments = [...state.payments]
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 5);
+            const recentCash = [...state.cashEntries]
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+                .slice(0, 5);
+
+            view.innerHTML = `
+                <div class="page-head">
+                    <span class="eyebrow">${esc(user.role.charAt(0).toUpperCase() + user.role.slice(1))}</span>
+                    <h1>Selamat datang, ${esc(user.name)}</h1>
+                    <p class="muted">Informasi lingkungan Anda dalam satu tempat.</p>
+                </div>
+                <div class="grid">
+                    <section class="card"><h2>Iuran diterima bulan ini</h2><p class="metric">${formatRupiah(fin.monthlyRevenue)}</p></section>
+                    <section class="card"><h2>Penerimaan non-iuran bulan ini</h2><p class="metric">${formatRupiah(fin.monthlyDeposits)}</p></section>
+                    <section class="card"><h2>Total pemasukan bulan ini</h2><p class="metric">${formatRupiah(fin.monthlyIncome)}</p></section>
+                    <section class="card"><h2>Pengeluaran bulan ini</h2><p class="metric">${formatRupiah(fin.monthlyExpenses)}</p></section>
+                    <section class="card"><h2>Perubahan saldo bersih bulan ini</h2><p class="metric">${formatRupiah(fin.netChange)}</p></section>
+                    <section class="card"><h2>Saldo akhir bulan ini</h2><p class="metric">${formatRupiah(fin.closingBalance)}</p><p class="muted">Saldo awal: ${formatRupiah(fin.openingBalance)}</p></section>
+                </div>
+                <p class="muted" style="margin-top:0.85rem">Total pemasukan = iuran diterima + penerimaan non-iuran. Perubahan saldo bersih = total pemasukan − pengeluaran. Saldo akhir = saldo awal + perubahan saldo bersih.</p>
+                <section class="card" style="margin-top:1rem">
+                    <h2>Perbandingan keuangan ${esc(formatMonthLabel(curMonth))}</h2>
+                    <p class="muted">Berdasarkan tanggal penerimaan/pencatatan, bukan bulan kewajiban iuran. Setoran kas merupakan penerimaan tambahan non-iuran, bukan setoran ulang pembayaran iuran.</p>
+                    <div class="bars" role="img" aria-label="Iuran ${formatRupiah(fin.monthlyRevenue)}; penerimaan non-iuran ${formatRupiah(fin.monthlyDeposits)}; pengeluaran ${formatRupiah(fin.monthlyExpenses)}">
+                        ${chart.map(c => `
+                            <div class="bar-group" title="${esc(c.label)}: ${formatRupiah(c.value)}">
+                                <div class="bar" style="height:${Math.max(4, Math.round(c.value / maximum * 100))}%"></div>
+                                <span class="bar-label">${esc(c.label)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <p class="muted">Iuran per warga: ${formatRupiah(state.settings.monthlyDue)}</p>
+                    <a class="button" href="#/reports" style="margin-top:0.5rem">Laporan bulanan</a>
+                </section>
+                <div class="grid" style="margin-top:1rem">
+                    <section class="card">
+                        <h2>Iuran terbaru</h2>
+                        <ul class="list">
+                            ${recentPayments.length ? recentPayments.map(p => {
+                                const w = getUser(p.userId);
+                                return `<li>${esc(w ? w.name : 'Warga')} · kewajiban ${esc(formatMonthLabel(p.month))} · diterima ${formatDateDMY(p.createdAt, '/')} · ${formatRupiah(p.amount)}</li>`;
+                            }).join('') : '<li>Belum ada pembayaran.</li>'}
+                        </ul>
+                        <a href="#/payments">Lihat semua iuran</a>
+                    </section>
+                    <section class="card">
+                        <h2>Kas terbaru</h2>
+                        <ul class="list">
+                            ${recentCash.length ? recentCash.map(e =>
+                                `<li>${e.type === 'deposit' ? 'Penerimaan non-iuran' : 'Pengeluaran'} · ${esc(e.description)} · ${formatRupiah(e.amount)}</li>`
+                            ).join('') : '<li>Belum ada transaksi kas.</li>'}
+                        </ul>
+                        <a href="#/cash">Lihat buku kas</a>
+                    </section>
+                </div>
+            `;
+        } else {
+            view.innerHTML = `
+                <div class="page-head">
+                    <span class="eyebrow">${esc(user.role.charAt(0).toUpperCase() + user.role.slice(1))}</span>
+                    <h1>Selamat datang, ${esc(user.name)}</h1>
+                    <p class="muted">Informasi lingkungan Anda dalam satu tempat.</p>
+                </div>
+                <div class="grid">
+                    ${user.role === 'warga' ? `
+                        <section class="card"><h2>Iuran saya</h2><p>Lihat riwayat pembayaran iuran Anda.</p><a class="button" href="#/payments">Buka iuran saya</a></section>
+                        <section class="card"><h2>Kabar warga</h2><p>Baca informasi dan berpartisipasi dalam diskusi lingkungan.</p><a class="button" href="#/posts">Buka kabar warga</a></section>
+                    ` : ''}
+                    ${['security', 'warga'].includes(user.role) ? `
+                        <section class="card"><h2>Pesan</h2><p>Berkomunikasi langsung dengan warga dan pengurus.</p><a class="button" href="#/messages">Buka pesan</a></section>
+                    ` : ''}
+                    ${user.role === 'security' ? `
+                        <section class="card"><h2>Kabar warga</h2><p>Pantau pengumuman dan diskusi warga di lingkungan.</p><a class="button" href="#/posts">Buka kabar warga</a></section>
+                        <section class="card"><h2>Penerimaan non-iuran</h2><p>Catat penerimaan tambahan kas selain pembayaran iuran.</p><a class="button" href="#/cash">Buka kas</a></section>
+                    ` : ''}
+                </div>
+            `;
+        }
+    }
+
+    function renderPosts(params) {
+        const viewer = currentUser();
+        document.title = 'Kabar warga · Rukun Warga';
+        const sorted = [...state.posts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        const pg = paginate(sorted, params.get('page'), 5);
+        const roleLabelsFeed = { admin: 'Administrator', rt: 'Pengurus RT', security: 'Petugas keamanan', warga: 'Warga' };
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+        <div class="community-feed">
+            <header class="feed-cover">
+                <div class="feed-cover-copy">
+                    <span class="eyebrow">Ruang warga / Kabar lingkungan</span>
+                    <h1>Dekat Beritanya<br><span>Erat Warganya.</span></h1>
+                    <p>Kabar kecil, kepedulian besar. Ruang untuk berbagi dan saling mengenal.</p>
+                </div>
+                <svg class="feed-cover-art" viewBox="0 0 360 240" fill="none" aria-hidden="true">
+                    <rect width="360" height="240" rx="24" fill="#13426f"/>
+                    <circle cx="284" cy="53" r="22" fill="#bde1f9"/>
+                    <path d="m28 126 66-58 66 58v80H28z" fill="#f9f7f0"/>
+                    <path d="m168 110 74-65 74 65v96H168z" fill="#2e96ff"/>
+                    <path d="M78 155h32v51H78zM223 146h38v60h-38z" fill="#13426f"/>
+                    <path d="M45 133h22v22H45zM121 133h22v22h-22zM187 119h22v22h-22zM276 119h22v22h-22z" fill="#bde1f9"/>
+                    <path d="M20 208h320" stroke="#bde1f9" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </header>
+
+            <div class="feed-columns">
+                <aside class="feed-left" aria-label="Profil dan navigasi warga">
+                    <section class="card feed-profile">
+                        ${renderAvatar(viewer, 'feed-avatar feed-avatar-large')}
+                        <h2><a href="#/profiles/${viewer.id}">${esc(viewer.name)}</a></h2>
+                        <p class="muted">${esc(roleLabelsFeed[viewer.role] || 'Warga')}</p>
+                        <p>Satu lingkungan.<br>Banyak cerita.</p>
+                    </section>
+                    <nav class="feed-nav" aria-label="Jelajahi lingkungan">
+                        <a href="#/posts" aria-current="page"><span aria-hidden="true">01</span> Kabar warga</a>
+                        <a href="#/dashboard"><span aria-hidden="true">02</span> Dasbor</a>
+                        ${['admin', 'security', 'warga'].includes(viewer.role) ? `<a href="#/messages"><span aria-hidden="true">03</span> Pesan pribadi</a>` : ''}
+                        ${['admin', 'rt', 'warga'].includes(viewer.role) ? `<a href="#/payments"><span aria-hidden="true">04</span> Iuran warga</a>` : ''}
+                    </nav>
+                </aside>
+
+                <div class="feed-main">
+                    <section class="card surface feed-composer" aria-labelledby="composer-heading">
+                        <div class="feed-person">
+                            ${renderAvatar(viewer, 'feed-avatar')}
+                            <div><h2 id="composer-heading">Ada kabar apa?</h2><p class="muted">Bagikan dengan tetangga.</p></div>
+                        </div>
+                        <form id="post-composer-form">
+                            <div class="field">
+                                <label for="post-body">Tulis kabar</label>
+                                <textarea id="post-body" name="body" rows="3" maxlength="5000" placeholder="Cerita, informasi, atau ide untuk lingkungan kita…"></textarea>
+                            </div>
+                            <div class="field">
+                                <label for="post-photo">Foto (opsional, JPG, PNG, atau WebP; maksimal 4 MB)</label>
+                                <input id="post-photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+                            </div>
+                            <div class="feed-composer-bottom">
+                                <span class="muted">Terbaca oleh semua warga.</span>
+                                <button type="submit">Bagikan kabar <span aria-hidden="true">↗</span></button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <div class="feed-section-heading"><h2>Kabar terbaru</h2><span class="muted">Terbaru lebih dulu</span></div>
+                    <div class="feed-posts">
+                        ${pg.items.length ? pg.items.map(post => {
+                            const author = getUser(post.userId);
+                            const liked = post.likes.includes(viewer.id);
+                            const canDeletePost = viewer.id === post.userId || ['admin', 'rt'].includes(viewer.role);
+                            return `
+                            <article class="card surface feed-post" aria-labelledby="post-author-${post.id}">
+                                <header class="feed-person">
+                                    ${renderAvatar(author, 'feed-avatar')}
+                                    <div>
+                                        <h3 id="post-author-${post.id}">${author ? `<a href="#/profiles/${author.id}">${esc(author.name)}</a>` : 'Warga'}</h3>
+                                        <time class="muted" datetime="${esc(post.createdAt)}">${esc(formatDateTime(post.createdAt))}</time>
+                                    </div>
+                                </header>
+                                ${post.body ? `<p class="feed-body">${esc(post.body)}</p>` : ''}
+                                ${post.photo ? `<img class="feed-post-photo" src="${esc(post.photo)}" alt="${esc(post.body || 'Foto kabar warga')}" loading="lazy">` : ''}
+                                <div class="feed-post-actions">
+                                    <button type="button" class="feed-like" data-like-post="${post.id}" aria-pressed="${liked ? 'true' : 'false'}">
+                                        <span aria-hidden="true">${liked ? '♥' : '♡'}</span> ${liked ? 'Disukai' : 'Suka'} · ${post.likes.length}
+                                    </button>
+                                    <a href="#comment-${post.id}" data-focus-comment="comment-${post.id}">${post.comments.length} komentar</a>
+                                    ${canDeletePost ? `<button type="button" class="btn-link-danger" data-delete-post="${post.id}">Hapus postingan</button>` : ''}
+                                </div>
+                                <section class="feed-comments" aria-label="Komentar untuk kabar dari ${esc(author ? author.name : 'warga')}">
+                                    ${post.comments.length ? `
+                                        <ul class="feed-comment-list">
+                                            ${post.comments.map(c => {
+                                                const cu = getUser(c.userId);
+                                                const canDelC = viewer.id === c.userId || ['admin', 'rt'].includes(viewer.role);
+                                                return `
+                                                <li class="feed-comment">
+                                                    ${renderAvatar(cu, 'feed-avatar')}
+                                                    <div>
+                                                        <strong>${cu ? `<a href="#/profiles/${cu.id}">${esc(cu.name)}</a>` : 'Warga'}</strong>
+                                                        <p class="feed-body">${esc(c.body)}</p>
+                                                        <time class="muted" datetime="${esc(c.createdAt)}">${esc(formatDateTime(c.createdAt))}</time>
+                                                        ${canDelC ? `<button type="button" class="btn-link-danger" data-delete-comment="${c.id}" data-parent-post="${post.id}">Hapus komentar</button>` : ''}
+                                                    </div>
+                                                </li>`;
+                                            }).join('')}
+                                        </ul>
+                                    ` : ''}
+                                    <form class="feed-comment-form" data-comment-post="${post.id}">
+                                        <div class="field">
+                                            <label for="comment-${post.id}">Tulis komentar</label>
+                                            <textarea id="comment-${post.id}" name="body" rows="2" maxlength="2000" placeholder="Sampaikan tanggapan dengan santun…" required></textarea>
+                                        </div>
+                                        <button type="submit">Kirim komentar</button>
+                                    </form>
+                                </section>
+                            </article>`;
+                        }).join('') : `
+                            <section class="card feed-empty">
+                                <span class="eyebrow">Cerita pertama</span>
+                                <h2>Mulai dari satu sapaan.</h2>
+                                <p>Belum ada kabar. Bagikan cerita atau informasi pertama untuk lingkungan kita.</p>
+                                <a class="button" href="#post-body" id="focus-first-post">Tulis kabar pertama</a>
+                            </section>
+                        `}
+                    </div>
+                    <nav class="feed-pagination" aria-label="Halaman kabar">
+                        ${pg.currentPage > 1 ? `<a class="button button-secondary" href="${buildQuery('/posts', { page: pg.currentPage - 1 })}">Sebelumnya</a>` : ''}
+                        <span class="muted">Halaman ${pg.currentPage} / ${pg.lastPage}</span>
+                        ${pg.currentPage < pg.lastPage ? `<a class="button button-secondary" href="${buildQuery('/posts', { page: pg.currentPage + 1 })}">Berikutnya</a>` : ''}
+                    </nav>
+                </div>
+
+                <aside class="feed-right" aria-label="Tentang komunitas">
+                    <section class="card feed-about">
+                        <span class="eyebrow">Tentang ruang ini</span>
+                        <h2>Lingkungan baik dimulai dari kita.</h2>
+                        <p>Tempat berbagi informasi, menyampaikan ide, dan menjaga hubungan baik dengan tetangga.</p>
+                        <div class="feed-stat"><strong>${state.posts.length}</strong><span>kabar dibagikan</span></div>
+                    </section>
+                    <section class="feed-guidelines" aria-labelledby="guidelines-heading">
+                        <h2 id="guidelines-heading">Biar tetap nyaman.</h2>
+                        <ol>
+                            <li>Gunakan bahasa yang santun.</li>
+                            <li>Pastikan informasi sebelum berbagi.</li>
+                            <li>Jaga data pribadi sesama warga.</li>
+                        </ol>
+                        <p class="muted">Ruang bersama, tanggung jawab bersama.</p>
+                    </section>
+                </aside>
+            </div>
+        </div>`;
+
+        document.getElementById('post-composer-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const body = document.getElementById('post-body').value.trim();
+            const file = document.getElementById('post-photo').files[0];
+            if (!body && !file) {
+                setFlash('error', 'Tuliskan isi kabar atau unggah foto terlebih dahulu.');
+                return;
+            }
+            try {
+                const photo = await readImageFile(file, 4);
+                state.posts.unshift({
+                    id: genId(),
+                    userId: viewer.id,
+                    body,
+                    photo,
+                    createdAt: new Date().toISOString(),
+                    likes: [],
+                    comments: []
+                });
+                saveState();
+                setFlash('status', 'Kabar berhasil dibagikan kepada warga.');
+                render();
+            } catch (err) {
+                setFlash('error', String(err));
+            }
+        });
+
+        view.querySelectorAll('[data-like-post]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const post = state.posts.find(p => p.id === Number(btn.dataset.likePost));
+                if (!post) return;
+                const idx = post.likes.indexOf(viewer.id);
+                if (idx >= 0) post.likes.splice(idx, 1);
+                else post.likes.push(viewer.id);
+                saveState();
+                render();
+            });
+        });
+
+        view.querySelectorAll('[data-focus-comment]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById(link.dataset.focusComment)?.focus();
+            });
+        });
+
+        view.querySelectorAll('[data-delete-post]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm('Hapus postingan ini beserta foto dan seluruh komentarnya?')) return;
+                state.posts = state.posts.filter(p => p.id !== Number(btn.dataset.deletePost));
+                saveState();
+                setFlash('status', 'Postingan telah dihapus.');
+                render();
+            });
+        });
+
+        view.querySelectorAll('[data-comment-post]').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const post = state.posts.find(p => p.id === Number(form.dataset.commentPost));
+                const textarea = form.querySelector('textarea');
+                const body = textarea.value.trim();
+                if (!post || !body) return;
+                post.comments.push({
+                    id: genId(),
+                    userId: viewer.id,
+                    body,
+                    createdAt: new Date().toISOString()
+                });
+                saveState();
+                render();
+            });
+        });
+
+        view.querySelectorAll('[data-delete-comment]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!confirm('Hapus komentar ini?')) return;
+                const post = state.posts.find(p => p.id === Number(btn.dataset.parentPost));
+                if (!post) return;
+                post.comments = post.comments.filter(c => c.id !== Number(btn.dataset.deleteComment));
+                saveState();
+                render();
+            });
+        });
+
+        document.getElementById('focus-first-post')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('post-body')?.focus();
+        });
+    }
+
+    function renderMessages(params) {
+        const viewer = currentUser();
+        if (!['admin', 'security', 'warga'].includes(viewer.role)) {
+            setFlash('error', 'Peran akun Anda tidak memiliki akses ke menu Pesan.');
+            navigate('#/dashboard', true);
+            return;
+        }
+        document.title = 'Pesan · Rukun Warga';
+        const search = (params.get('q') || '').trim();
+        const selectedId = params.get('recipient') ? Number(params.get('recipient')) : null;
+
+        const contacts = state.users
+            .filter(u => u.id !== viewer.id && ['admin', 'security', 'warga'].includes(u.role))
+            .filter(u => !search || u.name.toLowerCase().includes(search.toLowerCase()))
+            .map(u => {
+                const thread = state.messages
+                    .filter(m => (m.senderId === viewer.id && m.recipientId === u.id) || (m.senderId === u.id && m.recipientId === viewer.id))
+                    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                const last = thread[0] || null;
+                return { user: u, last };
+            })
+            .sort((a, b) => {
+                const ta = a.last ? new Date(a.last.createdAt).getTime() : 0;
+                const tb = b.last ? new Date(b.last.createdAt).getTime() : 0;
+                return tb - ta || a.user.name.localeCompare(b.user.name);
+            });
+
+        const selectedRecipient = selectedId
+            ? state.users.find(u => u.id === selectedId && u.id !== viewer.id && ['admin', 'security', 'warga'].includes(u.role))
+            : null;
+
+        const conversationMessages = selectedRecipient
+            ? state.messages
+                .filter(m => (m.senderId === viewer.id && m.recipientId === selectedRecipient.id) || (m.senderId === selectedRecipient.id && m.recipientId === viewer.id))
+                .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+            : [];
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+            <div class="page-head chat-page-head">
+                <div><span class="eyebrow">Ruang komunikasi</span><h1>Pesan<span class="chat-blue"> langsung.</span></h1></div>
+                <p class="muted">Percakapan pribadi untuk lingkungan yang lebih dekat.</p>
+            </div>
+            <div class="chat-workspace ${selectedRecipient ? 'has-conversation' : ''}">
+                <aside class="chat-sidebar" aria-label="Daftar kontak">
+                    <header class="chat-sidebar-head"><h2>Percakapan</h2><span class="eyebrow">${contacts.length} kontak</span></header>
+                    <form class="chat-search" id="chat-search-form" role="search">
+                        <label for="contact-search">Cari nama kontak</label>
+                        <div class="chat-search-row">
+                            <input id="contact-search" name="q" type="search" maxlength="255" value="${esc(search)}" placeholder="Nama warga atau petugas">
+                            <button type="submit">Cari</button>
+                        </div>
+                    </form>
+                    <nav class="chat-contacts" aria-label="Pilih percakapan">
+                        ${contacts.length ? contacts.map(({ user: c, last }) => `
+                            <a class="chat-contact ${selectedRecipient && selectedRecipient.id === c.id ? 'is-selected' : ''}"
+                               href="${buildQuery('/messages', { recipient: c.id, q: search || null })}"
+                               ${selectedRecipient && selectedRecipient.id === c.id ? 'aria-current="page"' : ''}>
+                                ${renderAvatar(c)}
+                                <span class="chat-contact-copy">
+                                    <strong>${esc(c.name)}</strong>
+                                    <span class="chat-contact-role">${esc(ROLE_LABELS_SHORT[c.role] || c.role)}</span>
+                                    <span class="chat-preview">${esc(last ? last.body : 'Mulai percakapan')}</span>
+                                </span>
+                                ${last ? `<time class="chat-contact-time" datetime="${esc(last.createdAt)}">${formatDayMonth(last.createdAt)}</time>` : ''}
+                            </a>
+                        `).join('') : `<p class="chat-empty-list">${search ? 'Tidak ada kontak yang cocok. Coba nama lain.' : 'Belum ada kontak yang tersedia.'}</p>`}
+                    </nav>
+                </aside>
+                <section class="chat-conversation" aria-label="Percakapan pribadi">
+                    ${selectedRecipient ? `
+                        <header class="chat-conversation-head">
+                            <a class="chat-back" href="${buildQuery('/messages', { q: search || null })}">← Kontak</a>
+                            ${renderAvatar(selectedRecipient)}
+                            <div class="chat-person">
+                                <h2>${esc(selectedRecipient.name)}</h2>
+                                <span>${esc(ROLE_LABELS_SHORT[selectedRecipient.role] || selectedRecipient.role)}</span>
+                            </div>
+                        </header>
+                        <div class="chat-history" id="chat-history-box">
+                            <p class="chat-privacy">Hanya Anda dan ${esc(selectedRecipient.name)} yang dapat melihat percakapan ini.</p>
+                            <ol class="chat-message-list">
+                                ${conversationMessages.length ? conversationMessages.map(m => `
+                                    <li class="chat-message ${m.senderId === viewer.id ? 'is-own' : ''}">
+                                        <article>
+                                            <span class="chat-message-author">${m.senderId === viewer.id ? 'Anda' : esc(selectedRecipient.name)}</span>
+                                            <p>${esc(m.body)}</p>
+                                            <time datetime="${esc(m.createdAt)}">${esc(formatDateTime(m.createdAt))}</time>
+                                        </article>
+                                    </li>
+                                `).join('') : `
+                                    <li class="chat-first-message">
+                                        <h3>Sapa ${esc(selectedRecipient.name)}.</h3>
+                                        <p>Mulai percakapan melalui kolom pesan di bawah.</p>
+                                    </li>
+                                `}
+                            </ol>
+                        </div>
+                        <form class="chat-composer" id="chat-send-form">
+                            <label for="message-body">Pesan untuk ${esc(selectedRecipient.name)}</label>
+                            <div class="chat-compose-row">
+                                <textarea id="message-body" name="body" rows="2" maxlength="5000" required placeholder="Tulis pesan Anda…"></textarea>
+                                <button type="submit">Kirim pesan</button>
+                            </div>
+                        </form>
+                    ` : `
+                        <div class="chat-onboarding">
+                            <svg class="chat-art" viewBox="0 0 180 150" fill="none" aria-hidden="true">
+                                <rect x="12" y="12" width="126" height="88" rx="26" fill="#13426f"/>
+                                <path d="m38 92-8 29 40-25" fill="#13426f"/>
+                                <rect x="66" y="66" width="102" height="66" rx="24" fill="#bde1f9"/>
+                                <path d="m144 122 12 22-36-14" fill="#bde1f9"/>
+                                <path d="M36 40h76M36 58h54M88 90h58M88 108h38" stroke="#f9f7f0" stroke-width="7" stroke-linecap="round"/>
+                            </svg>
+                            <span class="eyebrow">Terhubung, lebih dekat</span>
+                            <h2>Percakapan baik<br>dimulai di sini.</h2>
+                            <p>Pilih kontak untuk berbagi kabar, bertanya, atau menghubungi petugas. Pesan Anda hanya terlihat oleh penerima.</p>
+                        </div>
+                    `}
+                </section>
+            </div>
+        `;
+
+        const historyBox = document.getElementById('chat-history-box');
+        if (historyBox) historyBox.scrollTop = historyBox.scrollHeight;
+
+        document.getElementById('chat-search-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = document.getElementById('contact-search').value.trim();
+            navigate(buildQuery('/messages', { recipient: selectedRecipient ? selectedRecipient.id : null, q: q || null }));
+        });
+
+        const sendForm = document.getElementById('chat-send-form');
+        if (sendForm && selectedRecipient) {
+            sendForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const body = document.getElementById('message-body').value.trim();
+                if (!body) return;
+                state.messages.push({
+                    id: genId(),
+                    senderId: viewer.id,
+                    recipientId: selectedRecipient.id,
+                    body,
+                    createdAt: new Date().toISOString()
+                });
+                saveState();
+                render();
+                document.getElementById('message-body')?.focus();
+            });
+        }
+    }
+
+    function renderPayments(params) {
+        const viewer = currentUser();
+        if (!['admin', 'rt', 'warga'].includes(viewer.role)) {
+            setFlash('error', 'Peran akun Anda tidak memiliki akses ke menu Iuran.');
+            navigate('#/dashboard', true);
+            return;
+        }
+        document.title = 'Iuran · Rukun Warga';
+        const canRecord = ['admin', 'rt'].includes(viewer.role);
+        const curMonth = nowMonthStr();
+        const [curY, curM] = curMonth.split('-').map(Number);
+        const dueDay = state.settings.dueDay || 10;
+        const monthlyDue = state.settings.monthlyDue;
+        const deadlineDate = new Date(curY, curM - 1, dueDay, 23, 59, 59);
+        const deadlineLabel = `${dueDay} ${MONTHS_ID[curM - 1]} ${curY}`;
+        const isPastDeadline = Date.now() > deadlineDate.getTime();
+
+        const relevantPayments = [...state.payments]
+            .filter(p => canRecord || p.userId === viewer.id)
+            .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+        const pg = paginate(relevantPayments, params.get('page'), 8);
+        const currentPayment = !canRecord
+            ? state.payments.find(p => p.userId === viewer.id && p.month === curMonth)
+            : null;
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+            <div class="page-head">
+                <span class="eyebrow">Keuangan lingkungan</span>
+                <h1>Iuran warga</h1>
+                <p class="muted">Iuran bulanan: ${formatRupiah(monthlyDue)} · Jatuh tempo: ${esc(deadlineLabel)}</p>
+                <p>Pembayaran dilakukan secara tunai/offline kepada pengurus. Aplikasi ini hanya mencatat pembayaran; tidak menyediakan pembayaran online.</p>
+            </div>
+            ${!canRecord ? `
+                <section class="card" style="margin-bottom:24px">
+                    <h2>Iuran ${esc(formatMonthLabel(curMonth))}</h2>
+                    ${currentPayment
+                        ? `<p><strong>Pembayaran tercatat</strong>: ${formatRupiah(currentPayment.amount)} pada ${formatDateDMY(currentPayment.createdAt, '-')}.</p>`
+                        : monthlyDue === 0
+                            ? `<p>Tidak ada tagihan iuran bulan ini.</p>`
+                            : `<p><strong>${isPastDeadline ? 'Lewat jatuh tempo' : 'Belum tercatat'}</strong> · Tagihan: ${formatRupiah(monthlyDue)}.</p>
+                               <p>Silakan bayar kepada pengurus sebelum ${esc(deadlineLabel)}. Hanya admin atau RT yang dapat mencatat pembayaran setelah diterima.</p>`
+                    }
+                </section>
+            ` : ''}
+            <div class="grid ${canRecord ? 'form-layout' : ''}">
+                ${canRecord ? `
+                    <section class="card surface">
+                        <h2>Catat pembayaran tunai/offline</h2>
+                        <p class="muted">Catat hanya uang yang sudah diterima. Satu catatan per warga per bulan.</p>
+                        <form id="record-payment-form">
+                            <div class="field">
+                                <label for="user_id">Warga</label>
+                                <select id="user_id" name="user_id" required>
+                                    <option value="">Pilih warga</option>
+                                    ${state.users.map(u => `<option value="${u.id}">${esc(u.name)} (${esc(u.email)})</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="month">Bulan iuran</label>
+                                <input id="month" name="month" type="month" min="2000-01" max="2100-12" value="${curMonth}" required>
+                            </div>
+                            <div class="field">
+                                <label for="amount">Nominal diterima (rupiah)</label>
+                                <input id="amount" name="amount" type="number" min="1" max="999999999999" step="1" value="${monthlyDue || 50000}" required>
+                            </div>
+                            <button type="submit">Simpan catatan pembayaran</button>
+                        </form>
+                    </section>
+                ` : ''}
+                <section class="card surface">
+                    <h2>Riwayat pembayaran${canRecord ? '' : ' saya'}</h2>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    ${canRecord ? '<th>Warga</th>' : ''}
+                                    <th>Bulan</th>
+                                    <th>Nominal diterima</th>
+                                    <th>Tanggal dicatat</th>
+                                    <th>Dicatat oleh</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${pg.items.length ? pg.items.map(p => {
+                                    const w = getUser(p.userId);
+                                    const rec = getUser(p.recorderId);
+                                    return `<tr>
+                                        ${canRecord ? `<td>${esc(w ? w.name : 'Warga')}</td>` : ''}
+                                        <td>${esc(formatMonthLabel(p.month))}</td>
+                                        <td>${formatRupiah(p.amount)}</td>
+                                        <td>${formatDateDMY(p.createdAt, '-')}</td>
+                                        <td>${esc(rec ? rec.name : '—')}</td>
+                                    </tr>`;
+                                }).join('') : `<tr><td colspan="${canRecord ? 5 : 4}">Belum ada pembayaran.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                    ${pg.hasPages ? `
+                        <nav class="actions" aria-label="Halaman riwayat pembayaran">
+                            ${pg.currentPage > 1 ? `<a href="${buildQuery('/payments', { page: pg.currentPage - 1 })}">Sebelumnya</a>` : ''}
+                            <span class="muted">Halaman ${pg.currentPage} dari ${pg.lastPage}</span>
+                            ${pg.currentPage < pg.lastPage ? `<a href="${buildQuery('/payments', { page: pg.currentPage + 1 })}">Berikutnya</a>` : ''}
+                        </nav>
+                    ` : ''}
+                </section>
+            </div>
+        `;
+
+        const form = document.getElementById('record-payment-form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const userId = Number(document.getElementById('user_id').value);
+                const month = document.getElementById('month').value;
+                const amount = Number(document.getElementById('amount').value);
+                if (!userId || !month || amount < 1) return;
+                const duplicate = state.payments.some(p => p.userId === userId && p.month === month);
+                if (duplicate) {
+                    setFlash('error', `Pembayaran warga tersebut untuk bulan ${formatMonthLabel(month)} sudah tercatat.`);
+                    return;
+                }
+                state.payments.push({
+                    id: genId(),
+                    userId,
+                    month,
+                    amount,
+                    recorderId: viewer.id,
+                    createdAt: new Date().toISOString()
+                });
+                saveState();
+                setFlash('status', 'Catatan pembayaran iuran berhasil disimpan.');
+                render();
+            });
+        }
+    }
+
+    function renderCash(params) {
+        const viewer = currentUser();
+        if (!['admin', 'rt', 'security'].includes(viewer.role)) {
+            setFlash('error', 'Peran akun Anda tidak memiliki akses ke Buku Kas.');
+            navigate('#/dashboard', true);
+            return;
+        }
+        document.title = 'Kas · Rukun Warga';
+        const sorted = [...state.cashEntries].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        const pg = paginate(sorted, params.get('page'), 8);
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+            <div class="page-head">
+                <span class="eyebrow">Keuangan lingkungan</span>
+                <h1>Buku kas</h1>
+                <p class="muted">Setoran di sini adalah pemasukan selain iuran. Iuran yang sudah dicatat otomatis masuk kas; jangan masukkan kembali sebagai setoran.</p>
+            </div>
+            <div class="grid form-layout">
+                <section class="card surface">
+                    <h2>Catat transaksi</h2>
+                    <form id="cash-form">
+                        <div class="field">
+                            <label for="type">Jenis transaksi</label>
+                            <select id="type" name="type" required>
+                                <option value="deposit">Setoran</option>
+                                ${viewer.role !== 'security' ? '<option value="expense">Pengeluaran</option>' : ''}
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="amount">Nominal (rupiah)</label>
+                            <input id="amount" name="amount" type="number" min="1" step="1" required>
+                        </div>
+                        <div class="field">
+                            <label for="description">Keterangan</label>
+                            <textarea id="description" name="description" rows="3" required></textarea>
+                        </div>
+                        <button type="submit">Catat transaksi</button>
+                    </form>
+                </section>
+                <section class="card surface">
+                    <h2>Riwayat kas</h2>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th>Nominal</th><th>Petugas</th></tr></thead>
+                            <tbody>
+                                ${pg.items.length ? pg.items.map(entry => {
+                                    const u = getUser(entry.userId);
+                                    return `<tr>
+                                        <td>${esc(formatDateShortMonth(entry.createdAt))}</td>
+                                        <td>${entry.type === 'deposit' ? 'Setoran' : 'Pengeluaran'}</td>
+                                        <td>${esc(entry.description)}</td>
+                                        <td>${formatRupiah(entry.amount)}</td>
+                                        <td>${esc(u ? u.name : '—')}</td>
+                                    </tr>`;
+                                }).join('') : '<tr><td colspan="5">Belum ada transaksi kas.</td></tr>'}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <nav class="actions" aria-label="Halaman kas">
+                ${pg.currentPage > 1 ? `<a href="${buildQuery('/cash', { page: pg.currentPage - 1 })}">Sebelumnya</a>` : ''}
+                <span class="muted">Halaman ${pg.currentPage} / ${pg.lastPage}</span>
+                ${pg.currentPage < pg.lastPage ? `<a href="${buildQuery('/cash', { page: pg.currentPage + 1 })}">Berikutnya</a>` : ''}
+            </nav>
+        `;
+
+        document.getElementById('cash-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const type = viewer.role === 'security' ? 'deposit' : document.getElementById('type').value;
+            const amount = Number(document.getElementById('amount').value);
+            const description = document.getElementById('description').value.trim();
+            if (!description || amount < 1) return;
+            state.cashEntries.push({
+                id: genId(),
+                type,
+                amount,
+                description,
+                userId: viewer.id,
+                createdAt: new Date().toISOString()
+            });
+            saveState();
+            setFlash('status', 'Transaksi kas berhasil dicatat.');
+            render();
+        });
+    }
+
+    function downloadExcelXml(monthYm, fin) {
+        const xmlEsc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const rowsSummary = [
+            ['Komponen', 'Nominal (Rp)'],
+            ['Saldo awal', fin.openingBalance],
+            ['Iuran diterima', fin.monthlyRevenue],
+            ['Penerimaan non-iuran', fin.monthlyDeposits],
+            ['Total pemasukan', fin.monthlyIncome],
+            ['Pengeluaran', fin.monthlyExpenses],
+            ['Perubahan saldo bersih', fin.netChange],
+            ['Saldo akhir', fin.closingBalance]
+        ];
+
+        const makeRow = cells => `<Row>${cells.map(c =>
+            typeof c === 'number'
+                ? `<Cell><Data ss:Type="Number">${c}</Data></Cell>`
+                : `<Cell><Data ss:Type="String">${xmlEsc(c)}</Data></Cell>`
+        ).join('')}</Row>`;
+
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Worksheet ss:Name="Ringkasan ${xmlEsc(monthYm)}">
+  <Table>${rowsSummary.map(makeRow).join('')}</Table>
+ </Worksheet>
+ <Worksheet ss:Name="Iuran Diterima">
+  <Table>
+   ${makeRow(['Tanggal Diterima', 'Warga', 'Bulan Kewajiban', 'Jumlah', 'Pencatat'])}
+   ${fin.monthPayments.map(p => makeRow([
+       formatDateTime(p.createdAt, false),
+       getUser(p.userId)?.name || 'Warga',
+       formatMonthLabel(p.month),
+       Number(p.amount),
+       getUser(p.recorderId)?.name || '-'
+   ])).join('')}
+  </Table>
+ </Worksheet>
+ <Worksheet ss:Name="Kas Non-Iuran">
+  <Table>
+   ${makeRow(['Tanggal Dicatat', 'Jenis', 'Keterangan', 'Jumlah', 'Pencatat'])}
+   ${fin.monthCash.map(c => makeRow([
+       formatDateTime(c.createdAt, false),
+       c.type === 'deposit' ? 'Penerimaan non-iuran' : 'Pengeluaran',
+       c.description,
+       Number(c.amount),
+       getUser(c.userId)?.name || '-'
+   ])).join('')}
+  </Table>
+ </Worksheet>
+</Workbook>`;
+
+        const blob = new Blob([xml], { type: 'application/vnd.ms-excel' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `laporan-rukun-warga-${monthYm}.xml`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+    }
+
+    function renderReports(params) {
+        const viewer = currentUser();
+        if (!['admin', 'rt'].includes(viewer.role)) {
+            setFlash('error', 'Laporan bulanan hanya dapat diakses oleh Admin dan Ketua RT.');
+            navigate('#/dashboard', true);
+            return;
+        }
+        const monthYm = params.get('month') || nowMonthStr();
+        const printing = params.get('format') === 'print';
+        document.title = `Laporan bulanan ${monthYm} · Rukun Warga`;
+
+        const fin = computeMonthlyFinance(monthYm);
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+            <div class="page-head">
+                <h1>Laporan bulanan</h1>
+                <p class="muted">Arus kas ${esc(formatMonthLabel(monthYm))} berdasarkan tanggal penerimaan/pencatatan, bukan bulan kewajiban iuran.</p>
+            </div>
+            <div class="report-controls">
+                ${printing ? `
+                    <p>Seluruh transaksi bulan terpilih ditampilkan. Klik Cetak, lalu pilih Save as PDF / Simpan sebagai PDF atau printer.</p>
+                    <p class="actions">
+                        <button type="button" id="trigger-print-btn">Cetak / Simpan PDF</button>
+                        <a class="button button-secondary" href="${buildQuery('/reports', { month: monthYm })}">Kembali ke laporan</a>
+                    </p>
+                ` : `
+                    <form id="report-month-form" class="card surface" style="margin-bottom:1rem;max-width:420px">
+                        <div class="field">
+                            <label for="report-month">Bulan laporan</label>
+                            <input id="report-month" type="month" name="month" value="${esc(monthYm)}" required>
+                        </div>
+                        <button type="submit">Tampilkan laporan</button>
+                    </form>
+                    <div class="report-links">
+                        <button type="button" class="button button-secondary" id="export-excel-btn">Unduh Excel (.xml)</button>
+                        <a class="button button-secondary" href="${buildQuery('/reports', { month: monthYm, format: 'print' })}">Cetak / Simpan PDF (seluruh transaksi)</a>
+                    </div>
+                `}
+            </div>
+            <div class="grid">
+                <section class="card"><h2>Saldo awal</h2><p class="metric">${formatRupiah(fin.openingBalance)}</p></section>
+                <section class="card"><h2>Iuran diterima</h2><p class="metric">${formatRupiah(fin.monthlyRevenue)}</p></section>
+                <section class="card"><h2>Penerimaan non-iuran</h2><p class="metric">${formatRupiah(fin.monthlyDeposits)}</p></section>
+                <section class="card"><h2>Total pemasukan</h2><p class="metric">${formatRupiah(fin.monthlyIncome)}</p></section>
+                <section class="card"><h2>Pengeluaran</h2><p class="metric">${formatRupiah(fin.monthlyExpenses)}</p></section>
+                <section class="card"><h2>Perubahan saldo bersih</h2><p class="metric">${formatRupiah(fin.netChange)}</p></section>
+                <section class="card"><h2>Saldo akhir</h2><p class="metric">${formatRupiah(fin.closingBalance)}</p></section>
+            </div>
+            <p class="muted" style="margin-top:0.85rem">Total pemasukan = iuran diterima + penerimaan non-iuran. Perubahan saldo bersih = total pemasukan − pengeluaran. Saldo akhir = saldo awal + perubahan saldo bersih. Setoran kas adalah penerimaan tambahan non-iuran; pembayaran iuran sudah dihitung sebagai pemasukan dan tidak dicatat ulang sebagai setoran kas.</p>
+            <section class="card surface" style="margin-top:1rem">
+                <h2>Rincian iuran diterima</h2>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead><tr><th scope="col">Tanggal diterima</th><th scope="col">Warga</th><th scope="col">Bulan kewajiban</th><th scope="col">Jumlah</th><th scope="col">Pencatat</th></tr></thead>
+                        <tbody>
+                            ${fin.monthPayments.length ? fin.monthPayments.map(p => `
+                                <tr>
+                                    <td>${formatDateTime(p.createdAt, false)}</td>
+                                    <td>${esc(getUser(p.userId)?.name || 'Warga')}</td>
+                                    <td>${esc(formatMonthLabel(p.month))}</td>
+                                    <td>${formatRupiah(p.amount)}</td>
+                                    <td>${esc(getUser(p.recorderId)?.name || '—')}</td>
+                                </tr>
+                            `).join('') : '<tr><td colspan="5">Tidak ada iuran diterima pada bulan ini.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <section class="card surface" style="margin-top:1rem">
+                <h2>Rincian penerimaan non-iuran dan pengeluaran</h2>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead><tr><th scope="col">Tanggal dicatat</th><th scope="col">Jenis</th><th scope="col">Keterangan</th><th scope="col">Jumlah</th><th scope="col">Pencatat</th></tr></thead>
+                        <tbody>
+                            ${fin.monthCash.length ? fin.monthCash.map(c => `
+                                <tr>
+                                    <td>${formatDateTime(c.createdAt, false)}</td>
+                                    <td>${c.type === 'deposit' ? 'Penerimaan non-iuran' : 'Pengeluaran'}</td>
+                                    <td>${esc(c.description || '—')}</td>
+                                    <td>${formatRupiah(c.amount)}</td>
+                                    <td>${esc(getUser(c.userId)?.name || '—')}</td>
+                                </tr>
+                            `).join('') : '<tr><td colspan="5">Tidak ada transaksi kas pada bulan ini.</td></tr>'}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        `;
+
+        document.getElementById('report-month-form')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            navigate(buildQuery('/reports', { month: document.getElementById('report-month').value }));
+        });
+        document.getElementById('export-excel-btn')?.addEventListener('click', () => downloadExcelXml(monthYm, fin));
+        document.getElementById('trigger-print-btn')?.addEventListener('click', () => window.print());
+    }
+
+    function renderProfile(targetUserId) {
+        const viewer = currentUser();
+        const profile = getUser(targetUserId || viewer.id) || viewer;
+        const isSelf = viewer.id === profile.id;
+        document.title = 'Profil warga · Rukun Warga';
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+            <div class="page-head">
+                <span class="eyebrow">Ruang bersama</span>
+                <h1>Profil warga</h1>
+                <p class="muted">Kenali tetangga di lingkungan kita.</p>
+            </div>
+            <section class="card community-profile" aria-labelledby="profile-name">
+                ${profile.avatar
+                    ? `<img class="profile-portrait" src="${esc(profile.avatar)}" alt="Foto profil ${esc(profile.name)}" width="112" height="112">`
+                    : `<span class="profile-portrait" aria-hidden="true">${esc(initialOf(profile.name))}</span><p class="muted">Belum ada foto profil</p>`
+                }
+                <h2 id="profile-name">${esc(profile.name)}</h2>
+                <dl>
+                    <dt>Peran</dt><dd>${esc(profile.role.toUpperCase())}</dd>
+                    <dt>Bergabung</dt><dd>${formatDateDMY(profile.createdAt, '/')}</dd>
+                    ${isSelf ? `<dt>Email Anda</dt><dd>${esc(profile.email)}</dd>` : ''}
+                </dl>
+                ${isSelf ? `
+                    <form id="avatar-form">
+                        <div class="field">
+                            <label for="avatar">Ganti foto profil</label>
+                            <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatar-help" required>
+                            <p id="avatar-help" class="muted" style="margin-top:0.35rem">JPEG, PNG, atau WebP. Maksimal 2 MB. Foto disimpan di peramban Anda.</p>
+                        </div>
+                        <button type="submit">Simpan foto profil</button>
+                    </form>
+                ` : ''}
+            </section>
+        `;
+
+        document.getElementById('avatar-form')?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const file = document.getElementById('avatar').files[0];
+            try {
+                const dataUrl = await readImageFile(file, 2);
+                if (!dataUrl) return;
+                profile.avatar = dataUrl;
+                saveState();
+                setFlash('status', 'Foto profil berhasil diperbarui.');
+                render();
+            } catch (err) {
+                setFlash('error', String(err));
+            }
+        });
+    }
+
+    function renderUsers(params) {
+        const viewer = currentUser();
+        if (viewer.role !== 'admin') {
+            setFlash('error', 'Halaman Data Warga hanya dapat diakses oleh Administrator.');
+            navigate('#/dashboard', true);
+            return;
+        }
+        document.title = 'Akun warga · Rukun Warga';
+        const pg = paginate(state.users, params.get('page'), 8);
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+            <div class="page-head">
+                <span class="eyebrow">Administrasi</span>
+                <h1>Akun warga</h1>
+                <p class="muted">Akun baru hanya dibuat oleh admin. Akun tidak dihapus agar riwayat keuangan tetap tersimpan.</p>
+            </div>
+            <div class="grid form-layout">
+                <section class="card surface">
+                    <h2>Tambah akun</h2>
+                    <form id="create-user-form">
+                        <div class="field"><label for="name">Nama lengkap</label><input id="name" name="name" maxlength="255" required></div>
+                        <div class="field"><label for="email">Alamat email</label><input id="email" type="email" name="email" maxlength="255" required></div>
+                        <div class="field"><label for="password">Kata sandi awal</label><input id="password" type="password" name="password" autocomplete="new-password" minlength="8" required></div>
+                        <div class="field">
+                            <label for="role">Peran</label>
+                            <select id="role" name="role" required>
+                                <option value="">Pilih peran</option>
+                                <option value="admin">Admin</option>
+                                <option value="rt">Ketua RT</option>
+                                <option value="security">Petugas keamanan</option>
+                                <option value="warga">Warga</option>
+                            </select>
+                        </div>
+                        <button type="submit">Buat akun</button>
+                    </form>
+                </section>
+                <section class="card surface">
+                    <h2>Daftar akun</h2>
+                    <div class="table-wrap">
+                        <table class="table">
+                            <thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Tindakan</th></tr></thead>
+                            <tbody>
+                                ${pg.items.map(u => `
+                                    <tr>
+                                        <td>${esc(u.name)}</td>
+                                        <td>${esc(u.email)}</td>
+                                        <td>${esc(ROLE_LABELS_SHORT[u.role] || u.role)}</td>
+                                        <td><a href="#/users/${u.id}/edit" aria-label="Ubah akun ${esc(u.name)}">Ubah</a></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    ${pg.hasPages ? `
+                        <nav class="actions" aria-label="Halaman akun">
+                            ${pg.currentPage > 1 ? `<a href="${buildQuery('/users', { page: pg.currentPage - 1 })}">Sebelumnya</a>` : ''}
+                            <span class="muted">Halaman ${pg.currentPage} / ${pg.lastPage}</span>
+                            ${pg.currentPage < pg.lastPage ? `<a href="${buildQuery('/users', { page: pg.currentPage + 1 })}">Berikutnya</a>` : ''}
+                        </nav>
+                    ` : ''}
+                </section>
+            </div>
+        `;
+
+        document.getElementById('create-user-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            if (state.users.some(u => u.email.toLowerCase() === email)) {
+                setFlash('error', 'Alamat email tersebut sudah terdaftar.');
+                return;
+            }
+            state.users.push({
+                id: genId(),
+                name,
+                email,
+                password,
+                role,
+                avatar: null,
+                createdAt: new Date().toISOString()
+            });
+            saveState();
+            setFlash('status', `Akun untuk ${name} berhasil dibuat.`);
+            render();
+        });
+    }
+
+    function renderUserEdit(userId) {
+        const viewer = currentUser();
+        if (viewer.role !== 'admin') {
+            navigate('#/dashboard');
+            return;
+        }
+        const target = getUser(userId);
+        if (!target) {
+            setFlash('error', 'Akun tidak ditemukan.');
+            navigate('#/users', true);
+            return;
+        }
+        document.title = 'Ubah akun · Rukun Warga';
+        const isSelf = target.id === viewer.id;
+
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+            <div class="page-head">
+                <span class="eyebrow">Administrasi</span>
+                <h1>Ubah akun</h1>
+                <p class="muted">Perbarui identitas, peran, atau kata sandi akun. Riwayat transaksi tetap tersimpan.</p>
+            </div>
+            <section class="card surface form-panel">
+                <form id="edit-user-form">
+                    <div class="field"><label for="name">Nama lengkap</label><input id="name" name="name" value="${esc(target.name)}" maxlength="255" required></div>
+                    <div class="field"><label for="email">Alamat email</label><input id="email" type="email" name="email" value="${esc(target.email)}" maxlength="255" required></div>
+                    <div class="field">
+                        <label for="role">Peran</label>
+                        ${isSelf ? `
+                            <input id="role" value="Admin" readonly aria-describedby="role-help">
+                            <p class="muted" id="role-help" style="margin-top:0.3rem">Peran admin pada akun sendiri tidak dapat diubah.</p>
+                        ` : `
+                            <select id="role" name="role" required>
+                                ${Object.entries(ROLE_LABELS_SHORT).map(([k, lbl]) =>
+                                    `<option value="${k}" ${target.role === k ? 'selected' : ''}>${esc(lbl)}</option>`
+                                ).join('')}
+                            </select>
+                        `}
+                    </div>
+                    <div class="field">
+                        <label for="password">Kata sandi baru (opsional)</label>
+                        <input id="password" type="password" name="password" autocomplete="new-password" minlength="8" aria-describedby="password-help">
+                        <p class="muted" id="password-help" style="margin-top:0.3rem">Kosongkan untuk mempertahankan kata sandi saat ini. Minimal 8 karakter.</p>
+                    </div>
+                    <div class="actions">
+                        <button type="submit">Simpan perubahan</button>
+                        <a class="button button-secondary" href="#/users">Batal</a>
+                    </div>
+                </form>
+            </section>
+        `;
+
+        document.getElementById('edit-user-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const pwd = document.getElementById('password').value;
+            if (state.users.some(u => u.id !== target.id && u.email.toLowerCase() === email)) {
+                setFlash('error', 'Alamat email sudah digunakan oleh akun lain.');
+                return;
+            }
+            target.name = name;
+            target.email = email;
+            if (!isSelf) target.role = document.getElementById('role').value;
+            if (pwd) target.password = pwd;
+            saveState();
+            setFlash('status', `Perubahan akun ${target.name} berhasil disimpan.`);
+            navigate('#/users', true);
+        });
+    }
+
+    function renderSettings() {
+        const viewer = currentUser();
+        if (viewer.role !== 'admin') {
+            setFlash('error', 'Halaman Pengaturan hanya dapat diakses oleh Administrator.');
+            navigate('#/dashboard', true);
+            return;
+        }
+        document.title = 'Pengaturan · Rukun Warga';
+        const view = document.getElementById('app-view');
+        view.innerHTML = `
+            <div class="page-head">
+                <span class="eyebrow">Administrasi</span>
+                <h1>Pengaturan iuran</h1>
+                <p class="muted">Tetapkan nominal iuran bulanan dan tanggal jatuh tempo untuk lingkungan.</p>
+            </div>
+            <section class="card surface form-panel">
+                <p>Iuran saat ini: <strong>${formatRupiah(state.settings.monthlyDue)}</strong> · Jatuh tempo tanggal <strong>${state.settings.dueDay}</strong> setiap bulan.</p>
+                <p class="muted" style="margin-bottom:1rem">Perubahan berlaku pada informasi tagihan saat ini. Catatan pembayaran sebelumnya tidak diubah.</p>
+                <form id="settings-form">
+                    <div class="field">
+                        <label for="monthly_due">Iuran bulanan (rupiah)</label>
+                        <input id="monthly_due" name="monthly_due" type="number" min="0" max="999999999999" step="1" value="${state.settings.monthlyDue}" required>
+                    </div>
+                    <div class="field">
+                        <label for="due_day">Tanggal jatuh tempo setiap bulan (1–28)</label>
+                        <input id="due_day" name="due_day" type="number" min="1" max="28" step="1" value="${state.settings.dueDay}" required>
+                    </div>
+                    <button type="submit">Simpan pengaturan</button>
+                </form>
+            </section>
+        `;
+
+        document.getElementById('settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            state.settings.monthlyDue = Math.max(0, Number(document.getElementById('monthly_due').value) || 0);
+            state.settings.dueDay = Math.min(28, Math.max(1, Number(document.getElementById('due_day').value) || 10));
+            saveState();
+            setFlash('status', 'Pengaturan iuran berhasil diperbarui.');
+            render();
+        });
+    }
+
+    function render() {
+        const { path, params } = parseRoute();
+        renderHeader(path);
+        renderFlash();
+
+        if (path === '/' || path === '/welcome') {
+            renderWelcome();
+            return;
+        }
+        if (path === '/login') {
+            renderLogin();
+            return;
+        }
+
+        if (!currentUser()) {
+            setFlash('status', 'Silakan masuk terlebih dahulu untuk membuka halaman tersebut.');
+            navigate('#/login', true);
+            return;
+        }
+
+        const profileMatch = path.match(/^\/profiles\/(\d+)$/);
+        const userEditMatch = path.match(/^\/users\/(\d+)\/edit$/);
+
+        if (path === '/dashboard') renderDashboard();
+        else if (path === '/posts') renderPosts(params);
+        else if (path === '/messages') renderMessages(params);
+        else if (path === '/payments') renderPayments(params);
+        else if (path === '/cash') renderCash(params);
+        else if (path === '/reports') renderReports(params);
+        else if (path === '/profile') renderProfile(null);
+        else if (profileMatch) renderProfile(Number(profileMatch[1]));
+        else if (path === '/users') renderUsers(params);
+        else if (userEditMatch) renderUserEdit(Number(userEditMatch[1]));
+        else if (path === '/settings') renderSettings();
+        else renderDashboard();
+    }
+
+    window.addEventListener('hashchange', () => {
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+    });
+
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+        backToTop.hidden = window.scrollY < 320;
+    }, { passive: true });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('reset-demo-data').addEventListener('click', () => {
+        if (!confirm('Atur ulang seluruh data ke kondisi contoh awal?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        state = createInitialState();
+        saveState();
+        setFlash('status', 'Data contoh telah diatur ulang ke kondisi semula.');
+        navigate('#/', true);
+    });
+
+    render();
+})();
+</script>
+</body>
+</html>
